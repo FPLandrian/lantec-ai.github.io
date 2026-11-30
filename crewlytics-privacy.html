@@ -421,13 +421,15 @@
         </p>
 
         <div class="callout">
-          <strong>In short:</strong> we collect only what the App needs to work —
+          <strong>In short:</strong> we collect what we need to run, fix, and
+          improve the App —
           your profile, your location when you clock in or out, for yourself
           or your crew (and, if you are an administrator, when you set a
           jobsite's location to where you are standing), photos, voice notes,
           chat messages, the documents your company uploads to Crewlytics
-          Financials, reports of errors and some other events in the App, and
-          logs of what our servers are asked for. We store it
+          Financials, sign-in records, reports of errors and some other events
+          in the App, and server logs, which can include an approximate
+          location from your IP address. We store it
           securely, encrypt it in transit, and
           <strong>never</strong> sell it, show you ads, or track you across other
           apps or the web. You can delete your account at any time, from
@@ -460,10 +462,17 @@
             <strong>Account &amp; profile information</strong> — your first and
             last name, email address, phone number, the company you belong to,
             and your assigned role. You provide these at sign-up and can edit them
-            in your profile. If you sign in with Microsoft, Google, or Apple,
-            that company handles the sign-in and tells us who you are, such as
-            your email address. With Apple, we also save Apple's ID for you and
-            any name Apple sends.
+            in your profile.
+          </li>
+          <li id="sign-in">
+            <strong>Sign-in records</strong> — when you sign in, we keep a
+            record of it. It can include all or part of your IP address, and a
+            code made from details your phone or browser sends. It expires on
+            its own after you stop using Crewlytics. If you sign in with
+            Microsoft, Google, or Apple, that company handles the sign-in and
+            tells us who you are. We or Azure's sign-in service can keep what
+            it sends, such as your email address, your name, and its ID for
+            you.
           </li>
           <li>
             <strong>Precise location</strong> — when you clock in or clock out of
@@ -544,18 +553,19 @@
             are used, and keep them for 90&nbsp;days.
           </li>
           <li id="server-logs">
-            <strong>Server logs</strong> — when you use the App or the web
-            dashboard, Microsoft Azure logs the requests made to our servers,
-            including what you type in a search or filter. Azure also uses
-            your IP address to look up an approximate location, such as a
-            city, state, and country, for these logs, and doesn't keep the
-            address. This doesn't use your phone's location, so it happens
-            even if you don't allow location access. When our servers save,
-            open, or delete a file such as a photo or voice recording, the
-            logs can include where it is stored, which can include your email
-            address. We keep these logs for up to 90&nbsp;days. To prevent
-            misuse, we also keep counters under a scrambled code of your IP
-            address, which expire on their own.
+            <strong>Server logs</strong> — our servers and Microsoft Azure log
+            what happens when you use the App or the web dashboard, and when
+            we email you. These logs can include personal information, such as
+            what you type in a search or filter, and your email address (for
+            example, when we email you, or in where a photo or voice recording
+            is stored). They can also include an approximate location, such as
+            a city, state, and country. Azure looks it up from your IP
+            address, which it then masks in its request logs. That doesn't use
+            your phone's location, so it happens even if you don't allow
+            location access. Server logs can be linked to your account,
+            including after you delete it. We keep them for up to
+            90&nbsp;days. To prevent misuse, we also keep counters under a
+            scrambled code of your IP address, which expire on their own.
           </li>
           <li id="contact-form">
             <strong>Messages you send us</strong> — if you use the App's
@@ -614,9 +624,10 @@
         </p>
         <ul>
           <li>
-            <strong>Microsoft Azure</strong> — cloud hosting and storage for the
-            App's database, files (including photos and voice recordings), and
-            logs. Data is hosted in the United States.
+            <strong>Microsoft Azure</strong> — hosts the App's servers,
+            database, files (including photos and voice recordings), and logs,
+            handles part of signing in, and sends our emails. Data is hosted
+            in the United States.
           </li>
           <li>
             <strong>Microsoft Azure AI Speech</strong> — transcribes your voice
@@ -660,10 +671,10 @@
           </li>
           <li>
             <strong>Stripe</strong> — handles payments, subscriptions, and
-            their billing pages. When someone buys a subscription, we set up
-            the company with the sign-in email and company name they enter at
-            checkout. If either is missing, we use the email address or name
-            Stripe has for them.
+            their billing pages. When someone starts a free trial or buys a
+            subscription, we set up the company with the sign-in email and
+            company name they enter at checkout. If either is missing, we use
+            the email address or name Stripe has for them.
           </li>
           <li>
             <strong>Apple or Google</strong> — each time the App reads your
@@ -760,13 +771,18 @@
           erase any of them, email us as described in section&nbsp;8. Your
           employer may need to keep some of them.
         </p>
+        <p>After you delete your account, some of your details can also stay in:</p>
+        <ul>
+          <li>our database backups, for up to 14&nbsp;days;</li>
+          <li>our <a href="#server-logs">server logs</a> and error and performance reports, for up to 90&nbsp;days;</li>
+          <li><a href="#sign-in">sign-in records</a> from your other phones or browsers, until they expire;</li>
+          <li>what Microsoft, Google, or Apple sent us or Azure's sign-in service when you signed in; and</li>
+          <li>Stripe's records, if you started a free trial or bought a subscription.</li>
+        </ul>
         <p>
-          After you delete your account, our database backups can still hold
-          the details we replaced or removed, for up to 14&nbsp;days. Our
-          <a href="#server-logs">server logs</a> and error and performance
-          reports last up to 90&nbsp;days. If you bought a subscription,
-          deleting your account doesn't delete the billing records Stripe
-          keeps. You can email us about them.
+          We don't set an end date for what was sent when you signed in, and
+          we may not be able to tell which of it is yours. You can email us
+          about any of these.
         </p>
 
         <h3>What happens if your company's subscription ends</h3>
@@ -934,7 +950,9 @@
           <li>
             <strong>Before you open the link</strong>, we hold your details on
             our servers for at most 21&nbsp;hours. If you don't open it, they
-            are deleted automatically and never reach our team.
+            are deleted automatically, and we don't send them to our team. Your
+            email address still stays in the email delivery logs described
+            below.
           </li>
           <li>
             <strong>After you open it</strong>, usually within an hour, we email
@@ -954,10 +972,13 @@
             one within 30&nbsp;days.
           </li>
           <li>
-            <strong>Our server logs</strong> never record the details you type.
-            When we send your link, they record a code made from your email
-            address's domain, which could show which domain it is. We keep
-            logs for up to 90&nbsp;days.
+            <strong>Logs</strong>: when we send your link, Azure's email
+            delivery logs record your email address, even if you don't open
+            the link. Our own server logs don't record the details you type,
+            but they record a code made from your email address's domain,
+            which could show which domain it is. We keep logs for up to
+            90&nbsp;days. <a href="#server-logs">Section&nbsp;2</a> gives
+            examples of what else they can include.
           </li>
         </ul>
 
