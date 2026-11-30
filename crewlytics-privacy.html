@@ -425,13 +425,14 @@
           your profile, your location when you clock in or out, for yourself
           or your crew (and, if you are an administrator, when you set a
           jobsite's location to where you are standing), photos, voice notes,
-          chat messages, and the documents your company uploads to Crewlytics
-          Financials. We store it
+          chat messages, the documents your company uploads to Crewlytics
+          Financials, and reports of errors in the App. We store it
           securely, encrypt it in transit, and
           <strong>never</strong> sell it, show you ads, or track you across other
-          apps or the web. You can delete your account and personal data at any
-          time, from inside the App or by
+          apps or the web. You can delete your account at any time, from
+          inside the App or by
           <a href="delete-account.html">requesting deletion online</a>.
+          Some records are kept (<a href="#retention">section&nbsp;6</a>).
           If you write to us through the App's contact form, we also get what
           you send, so we can answer you
           (<a href="#contact-form">section&nbsp;2</a>).
@@ -523,6 +524,17 @@
             agreements, quotes, and other business documents you upload, and
             the values read from them.
           </li>
+          <li>
+            <strong>Error and performance reports</strong> — when something in
+            the App fails, crashes, or takes too long, the App can send us
+            what went wrong, what it was doing, its version, your phone's
+            platform and system version, and an ID made for the App on your
+            phone. It also reports a few other events, such as changing the
+            App's language, or a clock-in saved on your phone to send later.
+            The reports go through our servers to Microsoft Azure and can be
+            linked to your account. We use them to find and fix problems, and
+            keep them for 90&nbsp;days.
+          </li>
           <li id="contact-form">
             <strong>Messages you send us</strong> — if you use the App's
             contact form (<em>Contact us</em> before you sign in, or
@@ -542,7 +554,8 @@
         <p>
           We do <strong>not</strong> collect data through advertising networks,
           analytics SDKs, crash-reporting SDKs, or social-media trackers — the App
-          contains none of these.
+          contains none of these. The error and performance reports described
+          above are our own.
         </p>
         <p>
           The web dashboard sets only two cookies, both its own: one that keeps
@@ -584,6 +597,8 @@
             <strong>Microsoft Azure AI Speech</strong> — transcribes your voice
             recordings into text for the voice-entry feature. Azure processes the
             audio on our behalf and does not use it to train its own models.
+            Azure OpenAI, described next, then reads that text to fill in the
+            equipment record.
           </li>
           <li>
             <strong>Microsoft Azure AI services</strong> — Azure AI Document
@@ -600,9 +615,11 @@
             to review it.
           </li>
           <li>
-            <strong>Expo and Google Firebase Cloud Messaging (FCM)</strong> —
-            deliver push notifications to your device. The notification is routed
-            through these services to reach your phone.
+            <strong>Expo, Google Firebase Cloud Messaging (FCM), and the
+            Apple Push Notification service (APNs)</strong> — deliver push
+            notifications to your device: Expo to every phone, through FCM on
+            Android and APNs on iPhone. A chat notification can include the
+            sender's name and the start of the message.
           </li>
           <li>
             <strong>Apple or Google</strong> — each time the App reads your
@@ -661,7 +678,7 @@
           passcode) to protect access on your device.
         </p>
 
-        <h2><span class="n">6.</span>Data retention</h2>
+        <h2 id="retention"><span class="n">6.</span>Data retention</h2>
         <p>
           We keep your information for as long as your account is active and as
           needed to provide the App. Section&nbsp;7 lists what we do when you
@@ -674,10 +691,29 @@
           your name from your account show it as a deleted user. Other records
           we keep can <strong>still include your name, email, or phone
           number</strong>, such as audit history, notifications already sent to
-          other people, messages, notes, and payroll records. We also keep
-          location records: where you clocked in or out, where you were when
-          you clocked your crew in or out, and any jobsite addresses and
-          locations you saved, with their history.
+          other people, messages, notes, and payroll records. We also keep:
+        </p>
+        <ul>
+          <li>
+            <strong>location records</strong>: where you clocked in or out,
+            where you were when you clocked your crew in or out, and any
+            jobsite addresses and locations you saved, with their history;
+          </li>
+          <li>
+            <strong>photos</strong> you added to equipment records, time
+            entries, and chat messages; and
+          </li>
+          <li>
+            <strong>copies of deleted voice recordings</strong>: deleting your
+            account removes them from the App, but our file storage keeps an
+            older version of each file.
+          </li>
+        </ul>
+        <p>
+          Where a photo or voice recording is stored can include your email
+          address. These records have no automatic end date. To ask us to
+          erase any of them, email us as described in section&nbsp;8. Your
+          employer may need to keep some of them.
         </p>
 
         <h3>What happens if your company's subscription ends</h3>
@@ -720,10 +756,9 @@
         <div class="callout">
           <strong>We do not automatically delete a former customer's records.</strong>
           Data stays recoverable for at least <strong>one year</strong> after a
-          subscription ends, and is only permanently erased when you ask us to
-          (or an individual exercises the account-deletion right described
-          below). If you want your company's data destroyed sooner, contact us
-          and we will do it.
+          subscription ends, and is only permanently erased when you ask us to.
+          If you want your company's data destroyed sooner, contact us and we
+          will do it.
         </div>
 
         <h3>Free trials</h3>
@@ -741,8 +776,8 @@
           data.
         </p>
 
-        <h2><span class="n">7.</span>Deleting your account and data</h2>
-        <p>You can request deletion of your account and personal data in two ways:</p>
+        <h2><span class="n">7.</span>Deleting your account</h2>
+        <p>You can delete your account in two ways:</p>
         <ul>
           <li>
             <strong>In the App</strong> — go to <em>Profile &rarr; Delete
@@ -758,10 +793,14 @@
         <p>When you delete your account, we:</p>
         <ul>
           <li>replace the name, email, and phone number on your account, so it shows as a deleted user;</li>
-          <li>delete your voice recordings and their stored audio files;</li>
+          <li>remove your voice recordings from the App;</li>
           <li>remove your registered notification devices; and</li>
           <li>revoke your access and sign you out of all sessions.</li>
         </ul>
+        <p>
+          Section&nbsp;6 says what we keep, including copies of those
+          recordings.
+        </p>
         <p>
           If your account started a free trial, we keep the code described
           under <em>Free trials</em> above, so the same address can't start a
