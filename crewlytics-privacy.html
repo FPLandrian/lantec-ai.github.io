@@ -405,7 +405,7 @@
       <div class="wrap">
         <span class="kicker">Legal</span>
         <h1>Crewlytics App Privacy Policy</h1>
-        <p class="updated">Last updated: November&nbsp;18,&nbsp;2026</p>
+        <p class="updated">Last updated: November&nbsp;30,&nbsp;2026</p>
       </div>
     </header>
 
@@ -422,10 +422,11 @@
 
         <div class="callout">
           <strong>In short:</strong> we collect only what the App needs to work —
-          your profile, your location when you clock in or out (and, if you are
-          an administrator, when you set a jobsite's location to where you are
-          standing), photos, voice notes, chat messages, and the documents
-          your company uploads to Crewlytics Financials. We store it
+          your profile, your location when you clock in or out, for yourself
+          or your crew (and, if you are an administrator, when you set a
+          jobsite's location to where you are standing), photos, voice notes,
+          chat messages, and the documents your company uploads to Crewlytics
+          Financials. We store it
           securely, encrypt it in transit, and
           <strong>never</strong> sell it, show you ads, or track you across other
           apps or the web. You can delete your account and personal data at any
@@ -463,13 +464,31 @@
             <strong>Precise location</strong> — when you clock in or clock out of
             a shift, the App can record your device's GPS coordinates and a
             derived street/city address to verify where the shift started or
-            ended. If you are an administrator and choose to set a jobsite's
-            location to where you are standing (<em>Use my current
+            ended. If you clock your crew in or out, the App reads your
+            phone's location, not theirs. The coordinates and address it
+            finds are kept in the audit history, not on your crew's time
+            entries. If the jobsite's location is set and your phone's
+            location was read, each crew member's time entry records how far
+            your phone was from the jobsite and whether that was outside its
+            allowed area. The crew member, and others who can view or export
+            that entry, may be able to see both. If you are an administrator
+            and choose to set a
+            jobsite's location to where you are standing (<em>Use my current
             location</em>), the App reads your device's location once, when you
             tap that button, with the App open on your screen, and uses it as
-            the jobsite's location when you save. Changes to a jobsite's
-            location are kept in its audit history, along with who made each
-            change.
+            the jobsite's location when you save, unless you move or clear it
+            first. The App may also put the street address it finds there in
+            the form, replacing any address already in it. Moving the
+            location may change that address, but not always, and clearing
+            the location doesn't remove it. Whatever address is in the form
+            when you save becomes the jobsite's address, so check it before
+            you save. People in your company who can open that project can
+            see its address. They can also get directions to its saved
+            location, or to its address if it has no saved location. When an
+            administrator edits a jobsite, its audit history keeps the address
+            and location from before and after the change, and who made the
+            change. An address or location that is later changed or removed
+            stays in that history.
             Location is <strong>optional</strong>: if you decline the
             permission, you can still clock in and out; we simply record no
             coordinates.
@@ -539,6 +558,7 @@
           <li>create and manage your account and your company's workspace;</li>
           <li>answer the questions you send us through the contact form;</li>
           <li>verify shift clock-in/out locations for your employer's records;</li>
+          <li>set jobsite locations and addresses, and give directions to jobsites;</li>
           <li>keep the App secure and prevent misuse; and</li>
           <li>meet legal, payroll, and record-keeping obligations.</li>
         </ul>
@@ -551,7 +571,7 @@
         <p>
           We do not sell, rent, or trade your personal information. We share it
           only with service providers who process it <em>on our behalf</em> to run
-          the App, and only as needed:
+          the App, and only as needed, and in the other ways listed here:
         </p>
         <ul>
           <li>
@@ -587,9 +607,20 @@
             <strong>Apple or Google</strong> — each time the App reads your
             location, it sends the coordinates to your phone's built-in address
             lookup (Apple's on iPhone, Google's on most Android phones) to get
-            the street/city address. When an administrator locates a jobsite
-            from its typed address (<em>Locate this address</em>), that address
-            goes to the same service.
+            the street/city address, sometimes more than once. When an
+            administrator adds or edits a project, the address in the form goes
+            to the same service when they tap <em>Locate this address</em>. It
+            may also go there when they use their current location, move the
+            pin on the map, or save. The coordinates of a pin they move on the
+            map may go there too. The map on the project form comes from Apple
+            (on iPhone) or Google (on Android), which may receive the area the
+            map shows. After they use their current location, that is the area
+            around them, until they move or clear the location. When you tap <em>Directions</em> or the address on a
+            project, its location, or its address if it has no location, goes
+            to the maps app or website that opens (Apple Maps or Google Maps),
+            which handles it under its own privacy policy. Crewlytics
+            doesn't add where you are now. The maps app or browser may use
+            your location if you have allowed it to.
           </li>
           <li>
             <strong>Your company</strong> — Crewlytics is a workplace tool, so the
@@ -598,8 +629,9 @@
             clock-in/out, equipment records, and messages. The project managers
             and foremen above you on a jobsite you share can also see the
             location recorded when you clock in or out, and they and your
-            company's administrators are alerted when you clock in far from the
-            jobsite.
+            company's administrators are alerted when you clock yourself or
+            your crew in far from the jobsite. The alert shows how far away
+            your phone was.
           </li>
           <li>
             <strong>Legal requirements</strong> — where required by law, or to
