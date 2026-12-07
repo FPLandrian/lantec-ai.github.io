@@ -6,7 +6,7 @@
     <title>Crewlytics App Privacy Policy — LanTec AI</title>
     <meta
       name="description"
-      content="How the Crewlytics mobile app and web dashboard collect, use, secure, and let you delete your data. No ads, no analytics, no data sales."
+      content="How the Crewlytics mobile app and web dashboard collect, use, secure, and let you delete your data. No ads, no third-party analytics, no data sales."
     />
     <meta name="theme-color" content="#0e1730" />
     <meta name="robots" content="index, follow" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Crewlytics App Privacy Policy — LanTec AI" />
     <meta
       property="og:description"
-      content="How the Crewlytics mobile app and web dashboard collect, use, secure, and let you delete your data. No ads, no analytics, no data sales."
+      content="How the Crewlytics mobile app and web dashboard collect, use, secure, and let you delete your data. No ads, no third-party analytics, no data sales."
     />
     <meta property="og:url" content="https://lantec.ai/crewlytics-privacy.html" />
     <meta property="og:image" content="https://lantec.ai/assets/crewlytics-icon-512.png" />
@@ -405,7 +405,7 @@
       <div class="wrap">
         <span class="kicker">Legal</span>
         <h1>Crewlytics App Privacy Policy</h1>
-        <p class="updated">Last updated: November&nbsp;18,&nbsp;2026</p>
+        <p class="updated">Last updated: December&nbsp;6,&nbsp;2026</p>
       </div>
     </header>
 
@@ -421,16 +421,21 @@
         </p>
 
         <div class="callout">
-          <strong>In short:</strong> we collect only what the App needs to work —
-          your profile, your location when you clock in or out (and, if you are
-          an administrator, when you set a jobsite's location to where you are
-          standing), photos, voice notes, chat messages, and the documents
-          your company uploads to Crewlytics Financials. We store it
+          <strong>In short:</strong> we collect what we need to run, fix, and
+          improve the App —
+          your profile, your location when you clock in or out, for yourself
+          or your crew (and, if you are an administrator, when you set a
+          jobsite's location to where you are standing), photos, voice notes,
+          chat messages, the documents your company uploads to Crewlytics
+          Financials, sign-in records, reports of errors and some other events
+          in the App, and server logs, which can include an approximate
+          location from your IP address. We store it
           securely, encrypt it in transit, and
           <strong>never</strong> sell it, show you ads, or track you across other
-          apps or the web. You can delete your account and personal data at any
-          time, from inside the App or by
+          apps or the web. You can delete your account at any time, from
+          inside the App or by
           <a href="delete-account.html">requesting deletion online</a>.
+          Some records are kept (<a href="#retention">section&nbsp;6</a>).
           If you write to us through the App's contact form, we also get what
           you send, so we can answer you
           (<a href="#contact-form">section&nbsp;2</a>).
@@ -451,7 +456,7 @@
         </p>
 
         <h2><span class="n">2.</span>Information we collect</h2>
-        <p>We collect the following, only to operate the App for you and your company:</p>
+        <p>We collect the following to run the App for you and your company, and to fix and improve it:</p>
         <ul>
           <li>
             <strong>Account &amp; profile information</strong> — your first and
@@ -459,17 +464,49 @@
             and your assigned role. You provide these at sign-up and can edit them
             in your profile.
           </li>
+          <li id="sign-in">
+            <strong>Sign-in records</strong> — when you sign in, we keep a
+            record of it. It can include all or part of your IP address, and a
+            code made from details your phone or browser sends. The App's
+            record expires on its own after you stop using the App. A web
+            dashboard sign-in ends within 12&nbsp;hours, but its record can
+            stay longer, with no set end date. Audit history also keeps your
+            dashboard sign-ins. If you sign in with
+            Microsoft, Google, or Apple, that company handles the sign-in and
+            tells us who you are. We or Azure's sign-in service can keep what
+            it sends, such as your email address, your name, and its ID for
+            you.
+          </li>
           <li>
             <strong>Precise location</strong> — when you clock in or clock out of
             a shift, the App can record your device's GPS coordinates and a
             derived street/city address to verify where the shift started or
-            ended. If you are an administrator and choose to set a jobsite's
-            location to where you are standing (<em>Use my current
+            ended. If you clock your crew in or out, the App reads your
+            phone's location, not theirs. The coordinates and address it
+            finds are kept in the audit history, not on your crew's time
+            entries. If the jobsite's location is set and your phone's
+            location was read, the time entry (yours, or each crew member's)
+            also records how far your phone was from the jobsite and whether
+            that was outside its allowed area. The person whose entry it is,
+            and others who can view or export it, may be able to see both. If
+            you are an administrator
+            and choose to set a
+            jobsite's location to where you are standing (<em>Use my current
             location</em>), the App reads your device's location once, when you
             tap that button, with the App open on your screen, and uses it as
-            the jobsite's location when you save. Changes to a jobsite's
-            location are kept in its audit history, along with who made each
-            change.
+            the jobsite's location when you save, unless you move or clear it
+            first. The App may also offer the street address it finds there.
+            It becomes the jobsite's address only if you choose to use it and
+            then save. If you use it, moving or clearing the location doesn't
+            remove it from the form. People in your company who can open that
+            project can see the address saved for it. They can also get
+            directions to its saved location, or to that address if it has no
+            saved location. A saved location may be where you were standing,
+            even if you didn't use the offered address. When an
+            administrator edits a jobsite, its audit history keeps the address
+            and location from before and after the change, and who made the
+            change. An address or location that is later changed or removed
+            stays in that history.
             Location is <strong>optional</strong>: if you decline the
             permission, you can still clock in and out; we simply record no
             coordinates.
@@ -503,6 +540,36 @@
             agreements, quotes, and other business documents you upload, and
             the values read from them.
           </li>
+          <li>
+            <strong>Error and performance reports</strong> — when something in
+            the App fails, crashes, or takes too long, the App can send us
+            what went wrong, what it was doing, its version, your phone's
+            platform and system version, and an ID made for the App on your
+            phone. If a request to our servers failed, the report includes its
+            address, which can include what you typed in a search, such as a
+            coworker's name or email address. The App also reports some other
+            events, such as each time it tries to send your own clock-ins,
+            clock-outs, or breaks, right away or later, and when you change the
+            App's language. The reports go through our servers to Microsoft
+            Azure and can be linked to your account. We use them to find and
+            fix problems and to see how features such as the App's languages
+            are used, and keep them for 90&nbsp;days.
+          </li>
+          <li id="server-logs">
+            <strong>Server logs</strong> — our servers and Microsoft Azure log
+            what happens when you use the App or the web dashboard, and when
+            we email you. These logs can include personal information, such as
+            what you type in a search or filter, and your email address (for
+            example, when we email you, or in where a photo or voice recording
+            is stored). They can also include an approximate location, such as
+            a city, state, and country. Azure looks it up from your IP
+            address, which it then masks in its request logs. That doesn't use
+            your phone's location, so it happens even if you don't allow
+            location access. Server logs can be linked to your account,
+            including after you delete it. We keep them for up to
+            90&nbsp;days. To prevent misuse, we also keep counters under a
+            scrambled code of your IP address, which expire on their own.
+          </li>
           <li id="contact-form">
             <strong>Messages you send us</strong> — if you use the App's
             contact form (<em>Contact us</em> before you sign in, or
@@ -522,7 +589,10 @@
         <p>
           We do <strong>not</strong> collect data through advertising networks,
           analytics SDKs, crash-reporting SDKs, or social-media trackers — the App
-          contains none of these.
+          contains none of these. The error and performance reports described
+          above go through our own servers.
+          <a href="#expo">Section&nbsp;4</a> says what Expo receives when the
+          App checks for updates.
         </p>
         <p>
           The web dashboard sets only two cookies, both its own: one that keeps
@@ -539,6 +609,8 @@
           <li>create and manage your account and your company's workspace;</li>
           <li>answer the questions you send us through the contact form;</li>
           <li>verify shift clock-in/out locations for your employer's records;</li>
+          <li>set jobsite locations and addresses, and give directions to jobsites;</li>
+          <li>find and fix problems, and see how features such as the App's languages are used;</li>
           <li>keep the App secure and prevent misuse; and</li>
           <li>meet legal, payroll, and record-keeping obligations.</li>
         </ul>
@@ -551,18 +623,21 @@
         <p>
           We do not sell, rent, or trade your personal information. We share it
           only with service providers who process it <em>on our behalf</em> to run
-          the App, and only as needed:
+          the App, and only as needed, and in the other ways listed here:
         </p>
         <ul>
           <li>
-            <strong>Microsoft Azure</strong> — cloud hosting and storage for the
-            App's database and files (including photos and voice recordings). Data
-            is hosted in the United States.
+            <strong>Microsoft Azure</strong> — hosts the App's servers,
+            database, files (including photos and voice recordings), and logs,
+            handles part of signing in, and sends our emails. Data is hosted
+            in the United States.
           </li>
           <li>
             <strong>Microsoft Azure AI Speech</strong> — transcribes your voice
             recordings into text for the voice-entry feature. Azure processes the
             audio on our behalf and does not use it to train its own models.
+            Azure OpenAI, described next, then reads that text to fill in the
+            equipment record.
           </li>
           <li>
             <strong>Microsoft Azure AI services</strong> — Azure AI Document
@@ -579,17 +654,54 @@
             to review it.
           </li>
           <li>
-            <strong>Expo and Google Firebase Cloud Messaging (FCM)</strong> —
-            deliver push notifications to your device. The notification is routed
-            through these services to reach your phone.
+            <strong>Expo, Google Firebase Cloud Messaging (FCM), and the
+            Apple Push Notification service (APNs)</strong> — deliver push
+            notifications to your device: Expo to every phone, through FCM on
+            Android and APNs on iPhone. A chat notification can include the
+            sender's name and the start of the message.
+          </li>
+          <li id="expo">
+            <strong>Expo</strong> — also delivers updates to the App. When the
+            App checks for one, it sends Expo an ID made for the App on your
+            phone (not the one in our reports), your phone's platform, and
+            version details. If the App hits a serious error as it starts, a
+            later check can include some of the error's text.
+          </li>
+          <li>
+            <strong>Microsoft, Google, or Apple</strong> — if you sign in with
+            one of them, it handles the sign-in, so it knows you use
+            Crewlytics.
+          </li>
+          <li>
+            <strong>Stripe</strong> — handles payments, subscriptions, and
+            their billing pages. When someone starts a free trial or buys a
+            subscription, we set up the company with the sign-in email and
+            company name they enter at checkout. If either is missing, we use
+            the email address or name Stripe has for them.
           </li>
           <li>
             <strong>Apple or Google</strong> — each time the App reads your
             location, it sends the coordinates to your phone's built-in address
             lookup (Apple's on iPhone, Google's on most Android phones) to get
-            the street/city address. When an administrator locates a jobsite
-            from its typed address (<em>Locate this address</em>), that address
-            goes to the same service.
+            the street/city address, sometimes more than once. When an
+            administrator adds or edits a project, the address in the form goes
+            to the same service when they tap <em>Locate this address</em>. It
+            may also go there when they use their current location, move the
+            pin on the map, or save. The coordinates of a pin they move on the
+            map may go there too. The map on the project form comes from Apple
+            (on iPhone) or Google (on Android), which may receive the area the
+            map shows. After they use their current location, that may include
+            the area around them, even if they then move the location. On
+            Android, Google also collects your IP address, details about your
+            phone and the map, crash data from the map, how you move the map,
+            and an ID for its map software. Google uses this to provide and
+            improve its products and services. When
+            you tap <em>Directions</em> or the address on a
+            project, its location, or its address if it has no location, goes
+            to the maps app or website that opens (Apple Maps or Google Maps),
+            which handles it under its own privacy policy. Crewlytics
+            doesn't add where you are now. The maps app or browser may use
+            your location if you have allowed it to.
           </li>
           <li>
             <strong>Your company</strong> — Crewlytics is a workplace tool, so the
@@ -598,8 +710,9 @@
             clock-in/out, equipment records, and messages. The project managers
             and foremen above you on a jobsite you share can also see the
             location recorded when you clock in or out, and they and your
-            company's administrators are alerted when you clock in far from the
-            jobsite.
+            company's administrators are alerted when you clock yourself or
+            your crew in far from the jobsite. The alert shows how far away
+            your phone was.
           </li>
           <li>
             <strong>Legal requirements</strong> — where required by law, or to
@@ -627,18 +740,64 @@
           passcode) to protect access on your device.
         </p>
 
-        <h2><span class="n">6.</span>Data retention</h2>
+        <h2 id="retention"><span class="n">6.</span>Data retention</h2>
         <p>
           We keep your information for as long as your account is active and as
-          needed to provide the App. When you delete your account (see below), we
-          permanently remove your personal information and personal files.
+          needed to provide the App. Section&nbsp;7 lists what we do when you
+          delete your account.
         </p>
         <p>
           For legal, payroll, and record-keeping reasons, your employer may need
-          to retain certain <strong>work records</strong> — for example, time
-          entries and audit history. Where we retain such records after an account
-          deletion, we <strong>anonymize</strong> them so they are no longer
-          linked to your name, email, or phone number.
+          to keep certain <strong>work records</strong>, such as time entries
+          and audit history, after you delete your account. Records that take
+          your name from your account show it as a deleted user. Other records
+          we keep can <strong>still include your name, email, or phone
+          number</strong>, such as audit history, notifications already sent to
+          other people, messages, notes, and payroll records. We also keep:
+        </p>
+        <ul>
+          <li>
+            <strong>location records</strong>: where you clocked in or out,
+            where you were when you clocked your crew in or out, and any
+            jobsite addresses and locations you saved, with their history;
+          </li>
+          <li>
+            <strong>photos</strong> you added to equipment records, time
+            entries, and chat messages; and
+          </li>
+          <li>
+            <strong>copies of deleted photos and voice recordings</strong>:
+            when a photo or voice recording is deleted, our file storage can
+            keep a copy. Deleting your account removes your voice recordings
+            from the App, but can leave copies of them too.
+          </li>
+        </ul>
+        <p>
+          Where a photo or voice recording is stored can include your email
+          address. These records have no automatic end date. To ask us to
+          erase any of them, email us as described in section&nbsp;8. Your
+          employer may need to keep some of them.
+        </p>
+        <p>After you delete your account, some of your details can also stay in:</p>
+        <ul>
+          <li>our database backups, which can hold the details we replaced or removed for up to 14&nbsp;days;</li>
+          <li>
+            our <a href="#server-logs">server logs</a> and error and
+            performance reports, each entry for up to 90&nbsp;days (new log
+            entries can include your email address too, for example if someone
+            opens a photo you added);
+          </li>
+          <li>
+            <a href="#sign-in">sign-in records</a>: the App's until they
+            expire, and the web dashboard's, which have no set end date;
+          </li>
+          <li>what Microsoft, Google, or Apple sent us or Azure's sign-in service when you signed in; and</li>
+          <li>Stripe's records, if you started a free trial or bought a subscription.</li>
+        </ul>
+        <p>
+          We don't set an end date for what was sent when you signed in, and
+          we may not be able to tell which of it is yours. You can email us
+          about any of these.
         </p>
 
         <h3>What happens if your company's subscription ends</h3>
@@ -681,10 +840,11 @@
         <div class="callout">
           <strong>We do not automatically delete a former customer's records.</strong>
           Data stays recoverable for at least <strong>one year</strong> after a
-          subscription ends, and is only permanently erased when you ask us to
-          (or an individual exercises the account-deletion right described
-          below). If you want your company's data destroyed sooner, contact us
-          and we will do it.
+          subscription ends, and is only permanently erased when you ask us to.
+          If you want your company's data destroyed sooner, contact us and we
+          will do it. People can still delete their own accounts, which
+          replaces or removes the details listed in section&nbsp;7. We may not
+          be able to recover those.
         </div>
 
         <h3>Free trials</h3>
@@ -702,8 +862,8 @@
           data.
         </p>
 
-        <h2><span class="n">7.</span>Deleting your account and data</h2>
-        <p>You can request deletion of your account and personal data in two ways:</p>
+        <h2><span class="n">7.</span>Deleting your account</h2>
+        <p>You can delete your account in two ways:</p>
         <ul>
           <li>
             <strong>In the App</strong> — go to <em>Profile &rarr; Delete
@@ -718,11 +878,15 @@
         </ul>
         <p>When you delete your account, we:</p>
         <ul>
-          <li>permanently delete your profile details (name, email, phone) by anonymizing them;</li>
-          <li>delete your voice recordings and their stored audio files;</li>
+          <li>replace the name, email, and phone number on your account, so it shows as a deleted user;</li>
+          <li>remove your voice recordings from the App;</li>
           <li>remove your registered notification devices; and</li>
           <li>revoke your access and sign you out of all sessions.</li>
         </ul>
+        <p>
+          <a href="#retention">Section&nbsp;6</a> says what we keep,
+          including copies of those recordings.
+        </p>
         <p>
           If your account started a free trial, we keep the code described
           under <em>Free trials</em> above, so the same address can't start a
@@ -732,15 +896,20 @@
           <strong>Account deletion is permanent and is different from leaving a
           company.</strong> If you simply leave or switch companies, your account
           is deactivated but your data is retained so it can be restored if you
-          return. Deleting your account erases your personal data for good — if you
-          come back later, you start over with a new account. If you are the
-          <strong>owner</strong> of a company workspace, your account cannot be
-          deleted while the company's subscription is still running, so your
-          company is not left without an owner: either transfer ownership to
-          another admin first, or cancel the subscription (<em>Profile &rarr;
-          Company &rarr; Manage subscription</em>) and delete your account once
-          it has ended. Your company's records are retained either way, as
-          described in the section above, and are erased only on request.
+          return. Deleting your account can't be undone: if you come back
+          later, you start over with a new account. Section&nbsp;6 says which
+          records we keep. If you are the
+          <strong>owner</strong> of a company workspace, you can't delete
+          your account in the App until the company's subscription has ended,
+          so your company is not left without an owner. A paused subscription
+          hasn't ended. Either transfer ownership to another admin first, or
+          cancel the subscription and delete your account once it has ended.
+          To cancel during a free trial, follow section&nbsp;3 of the
+          <a href="crewlytics-terms.html">Subscription Terms</a>. If the
+          subscription is paused, email us. Otherwise, use the billing option
+          under <em>Profile &rarr; Company</em>, or email us. Your company's
+          records are retained either way, as described in the section above,
+          and are erased only on request.
         </div>
 
         <h2><span class="n">8.</span>Your choices and rights</h2>
@@ -796,7 +965,9 @@
           <li>
             <strong>Before you open the link</strong>, we hold your details on
             our servers for at most 21&nbsp;hours. If you don't open it, they
-            are deleted automatically and never reach our team.
+            are deleted automatically, and we don't send them to our team. Your
+            email address still stays in the email delivery logs described
+            below.
           </li>
           <li>
             <strong>After you open it</strong>, usually within an hour, we email
@@ -816,10 +987,13 @@
             one within 30&nbsp;days.
           </li>
           <li>
-            <strong>Our server logs</strong> never record the details you type.
-            When we send your link, they record a code made from your email
-            address's domain, which could show which domain it is. We keep
-            logs for up to 90&nbsp;days.
+            <strong>Logs</strong>: when we send your link, Azure's email
+            delivery logs record your email address, even if you don't open
+            the link. Our own server logs don't record the details you type,
+            but they record a code made from your email address's domain,
+            which could show which domain it is. We keep logs for up to
+            90&nbsp;days. <a href="#server-logs">Section&nbsp;2</a> gives
+            examples of what else they can include.
           </li>
         </ul>
 
