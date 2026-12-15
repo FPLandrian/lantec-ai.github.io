@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Getting started with Crewlytics Financials — LanTec AI</title>
+    <meta
+      name="description"
+      content="Get started with Crewlytics Financials: sign in to the web dashboard, set up pay rates and cost codes, upload vendor invoices, and see what the add-on costs."
+    />
+    <meta name="theme-color" content="#0e1730" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://lantec.ai/crewlytics-financials-guide.html" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/crewlytics-icon-512.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LanTec AI" />
+    <meta property="og:title" content="Getting started with Crewlytics Financials — LanTec AI" />
+    <meta
+      property="og:description"
+      content="Get started with Crewlytics Financials: sign in to the web dashboard, set up pay rates and cost codes, upload vendor invoices, and see what the add-on costs."
+    />
+    <meta property="og:url" content="https://lantec.ai/crewlytics-financials-guide.html" />
+    <meta property="og:image" content="https://lantec.ai/assets/crewlytics-icon-512.png" />
+
+    <style>
+      /* ============================================================
+         Design tokens  (shared with index.html / privacy.html)
+         ============================================================ */
+      :root {
+        --navy-950: #0a1024;
+        --navy-900: #0e1730;
+        --navy-800: #14213d;
+        --navy-700: #1b2a52;
+        --blue-700: #1d4ed8;
+        --blue-600: #2563eb;
+        --blue-500: #3b82f6;
+        --cyan-700: #0e7490; /* cyan text on light surfaces, 5.4:1 on white */
+        --cyan-500: #06b6d4; /* accents and the logo; as text on white only 2.4:1 */
+        --cyan-400: #22d3ee;
+        --coral: #ff512f;
+        --pink: #f5365c;
+        --ink: #0f172a;
+        --slate: #334155;
+        --muted: #64748b;
+        --line: #e7eaf1;
+        --line-soft: #eef1f6;
+        --panel: #ffffff;
+        --panel-2: #f8fafc;
+        --page: #ffffff;
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06),
+          0 1px 3px rgba(15, 23, 42, 0.05);
+        --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+        --shadow-lg: 0 30px 60px -20px rgba(15, 23, 42, 0.28);
+        --focus: var(--blue-700);
+        --radius: 16px;
+        --radius-lg: 22px;
+        --maxw: 1140px;
+        --grad-brand: linear-gradient(135deg, var(--cyan-500), var(--blue-600));
+        /* Behind white text (buttons, badges, step numbers): 5.3:1 or more. */
+        --grad-button: linear-gradient(135deg, var(--cyan-700), var(--blue-700));
+        --grad-accent: linear-gradient(135deg, var(--cyan-400), var(--coral));
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--slate);
+        background: var(--page);
+        line-height: 1.65;
+        font-size: 17px;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      h1,
+      h2,
+      h3 {
+        color: var(--ink);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0;
+        font-weight: 800;
+      }
+      a {
+        color: var(--blue-600);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      img {
+        max-width: 100%;
+      }
+      /* Keyboard focus: a solid outline in --focus, blue on light surfaces
+         (about 6.7:1 on white). On the navy surfaces below, and the skip link
+         that appears over them, it is cyan (5:1 or more; the blue is under
+         3:1 there). The scroll margin stops the ring being cut off at the
+         window's edge when focus scrolls the page. */
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 8px;
+        scroll-margin-block: 8px;
+      }
+      .skip-link,
+      .page-hero,
+      footer {
+        --focus: var(--cyan-400);
+      }
+      .wrap {
+        width: 100%;
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: #fff;
+        color: var(--ink);
+        padding: 12px 18px;
+        border-radius: 10px;
+        z-index: 100;
+        box-shadow: var(--shadow-md);
+      }
+      .skip-link:focus {
+        left: 16px;
+        top: 16px;
+      }
+
+      /* ============================================================
+         Product name  (links to the homepage; these pages are
+         otherwise standalone documents with no site navigation)
+         ============================================================ */
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-size: 1.24rem;
+        color: #fff;
+      }
+      .brand:hover {
+        text-decoration: none;
+      }
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        box-shadow: 0 4px 12px -4px rgba(14, 23, 48, 0.5);
+      }
+      .brand .accent {
+        color: var(--cyan-400);
+      }
+
+      /* ============================================================
+         Page header  (compact navy band, matches the hero)
+         ============================================================ */
+      .page-hero {
+        position: relative;
+        overflow: hidden;
+        color: #eaf0ff;
+        background: radial-gradient(
+            65% 60% at 12% 6%,
+            rgba(34, 211, 238, 0.2),
+            transparent 60%
+          ),
+          radial-gradient(
+            55% 60% at 92% 20%,
+            rgba(255, 81, 47, 0.16),
+            transparent 62%
+          ),
+          linear-gradient(165deg, #0d1630 0%, #14213d 55%, #1b2a52 100%);
+        padding: 0 0 60px;
+      }
+      .page-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 46px 46px;
+        -webkit-mask-image: radial-gradient(
+          80% 80% at 30% 20%,
+          #000 0%,
+          transparent 80%
+        );
+        mask-image: radial-gradient(80% 80% at 30% 20%, #000 0%, transparent 80%);
+        pointer-events: none;
+      }
+      .page-hero::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--cyan-400) 0%, var(--coral) 100%);
+      }
+      .page-hero .wrap {
+        position: relative;
+        z-index: 2;
+      }
+      .page-hero .doc-brand {
+        display: flex;
+        align-items: center;
+        min-height: 68px;
+        margin-bottom: 68px;
+      }
+      .page-hero .kicker {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--cyan-400);
+        margin-bottom: 12px;
+      }
+      .page-hero h1 {
+        color: #fff;
+        font-size: clamp(2rem, 4.6vw, 2.9rem);
+        letter-spacing: -0.03em;
+      }
+      .page-hero .updated {
+        margin: 14px 0 0;
+        color: #9fb0dc;
+        font-size: 0.95rem;
+      }
+
+      /* ============================================================
+         Guide content  (the documents' .legal column and type scale)
+         ============================================================ */
+      /* Long words (email addresses, links) wrap instead of running past
+         the edge on narrow screens or with larger text spacing. */
+      .legal {
+        padding: 60px 0 88px;
+        background: #fff;
+        overflow-wrap: break-word;
+      }
+      .legal .wrap {
+        max-width: 780px;
+      }
+      .legal .intro {
+        font-size: 1.12rem;
+        color: var(--slate);
+        margin: 0 0 8px;
+      }
+      .callout {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--cyan-500);
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin: 24px 0 8px;
+        color: var(--ink);
+      }
+      .callout strong {
+        color: var(--ink);
+      }
+      .callout.warn {
+        border-left-color: var(--coral);
+      }
+      .legal h2 {
+        font-size: 1.32rem;
+        font-weight: 750;
+        color: var(--ink);
+        margin: 44px 0 12px;
+        scroll-margin-top: 90px;
+      }
+      .legal h2 .n {
+        color: var(--cyan-700);
+        font-variant-numeric: tabular-nums;
+        margin-right: 8px;
+      }
+      .legal h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 26px 0 8px;
+      }
+      .legal p {
+        margin: 0 0 15px;
+        color: var(--slate);
+      }
+      .legal ul {
+        margin: 0 0 16px;
+        padding-left: 4px;
+        list-style: none;
+      }
+      .legal li {
+        position: relative;
+        padding-left: 26px;
+        margin-bottom: 11px;
+        color: var(--slate);
+      }
+      .legal li::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 11px;
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+        background: var(--grad-brand);
+      }
+      .legal .wrap a {
+        color: var(--blue-600);
+        font-weight: 550;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      /* ============================================================
+         Guide parts  (contents, steps, tables, document path, FAQ)
+         ============================================================ */
+      /* Read by screen readers, not shown (the role table's Yes and No). */
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* On this page */
+      .toc {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px 22px 8px;
+        margin: 28px 0 8px;
+      }
+      .legal .toc-title {
+        margin: 0 0 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--cyan-700);
+      }
+      .toc ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        columns: 2;
+        column-gap: 32px;
+      }
+      .legal .toc li {
+        padding-left: 0;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+      .legal .toc li::before {
+        content: none;
+      }
+
+      /* Numbered steps, as on the data request pages. The number sits on
+         --grad-button, which carries white text at 5.3:1 or more. */
+      .steps {
+        counter-reset: step;
+        margin: 18px 0 20px;
+        padding: 0;
+        list-style: none;
+      }
+      .legal .steps li {
+        counter-increment: step;
+        padding-left: 44px;
+        margin-bottom: 14px;
+      }
+      .legal .steps li::before {
+        content: counter(step);
+        left: 0;
+        top: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--grad-button);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Tables: real header cells and a caption. On a phone the cells
+         wrap to fit; a table that still can't fit scrolls in its frame. */
+      .table-wrap {
+        margin: 18px 0 20px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .table-wrap:focus-visible {
+        border-radius: 12px;
+      }
+      .legal table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      .legal caption {
+        caption-side: top;
+        text-align: left;
+        padding: 12px 16px;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--panel-2);
+        border-bottom: 1px solid var(--line);
+      }
+      .legal th,
+      .legal td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 16px;
+      }
+      .legal thead th {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--slate);
+        border-bottom: 1px solid var(--line);
+      }
+      .legal tbody tr + tr > * {
+        border-top: 1px solid var(--line-soft);
+      }
+      .legal tbody th {
+        font-weight: 650;
+        color: var(--ink);
+      }
+      /* The role table's marks. The check is cyan-700 (5.4:1 on white);
+         the words Yes and No are in the hidden text beside each mark. */
+      .mark-yes svg {
+        width: 20px;
+        height: 20px;
+        color: var(--cyan-700);
+        vertical-align: -4px;
+      }
+      .mark-no {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      /* A document's path: one dot per status, joined by a line. The
+         exceptions sit in dashed boxes under the status they come from. */
+      .flow {
+        list-style: none;
+        margin: 18px 0 24px;
+        padding: 0;
+      }
+      .legal .flow > li {
+        padding: 0 0 18px 36px;
+        margin: 0;
+      }
+      .legal .flow > li:last-child {
+        padding-bottom: 0;
+      }
+      .legal .flow > li::before {
+        left: 4px;
+        top: 12px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--grad-brand);
+        box-shadow: 0 0 0 4px #fff;
+        z-index: 1;
+      }
+      .legal .flow > li::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 19px;
+        bottom: -12px;
+        width: 2px;
+        background: var(--line);
+      }
+      .legal .flow > li:last-child::after {
+        content: none;
+      }
+      .flow-status {
+        display: inline-block;
+        padding: 4px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel-2);
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .flow-detail {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.95rem;
+      }
+      .legal .flow-exception {
+        margin: 10px 0 0;
+        padding: 10px 14px;
+        border: 2px dashed var(--muted);
+        border-radius: 10px;
+        font-size: 0.95rem;
+      }
+      .flow-exception .tag {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--slate);
+      }
+
+      /* Questions: each answer opens under its question. */
+      .faq {
+        margin: 18px 0 8px;
+      }
+      .faq details {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 0 0 10px;
+        background: #fff;
+      }
+      .faq summary {
+        position: relative;
+        cursor: pointer;
+        list-style: none;
+        padding: 14px 48px 14px 18px;
+        font-weight: 650;
+        color: var(--ink);
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary::after {
+        content: "";
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        width: 9px;
+        height: 9px;
+        margin-top: -7px;
+        border-right: 2px solid var(--slate);
+        border-bottom: 2px solid var(--slate);
+        transform: rotate(45deg);
+      }
+      .faq details[open] summary::after {
+        margin-top: -2px;
+        transform: rotate(225deg);
+      }
+      .legal .faq details p {
+        margin: 0;
+        padding: 0 18px 16px;
+      }
+
+      /* ============================================================
+         Footer  (the other documents and the support email only)
+         ============================================================ */
+      footer {
+        background: var(--navy-950);
+        color: #93a3c9;
+        padding: 40px 0 34px;
+        font-size: 0.94rem;
+      }
+      .foot-docs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 28px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .foot-docs a {
+        display: inline-block;
+        color: #93a3c9;
+        padding: 5px 0;
+        font-weight: 500;
+      }
+      .foot-docs a:hover {
+        color: #fff;
+        text-decoration: none;
+      }
+      .foot-bottom {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        color: #7c8cb2;
+        font-size: 0.88rem;
+      }
+      .foot-bottom a {
+        color: #aeb9d6;
+      }
+
+      /* ============================================================
+         Responsive
+         ============================================================ */
+      @media (max-width: 560px) {
+        body {
+          font-size: 16px;
+        }
+        .page-hero {
+          padding: 0 0 46px;
+        }
+        .page-hero .doc-brand {
+          margin-bottom: 44px;
+        }
+        .legal {
+          padding: 44px 0 64px;
+        }
+        .toc ol {
+          columns: 1;
+        }
+        .legal table {
+          font-size: 0.9rem;
+        }
+        .legal th,
+        .legal td {
+          padding: 9px 10px;
+        }
+        .legal caption {
+          padding: 10px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ── Page header ────────────────────────────────────── -->
+    <header class="page-hero">
+      <div class="wrap doc-brand">
+        <a class="brand" href="/" aria-label="Crewlytics home">
+          <img src="assets/crewlytics-icon-512.png" alt="" width="34" height="34" />
+          <span>Crew<span class="accent">lytics</span></span>
+        </a>
+      </div>
+      <div class="wrap">
+        <span class="kicker">Guide</span>
+        <h1>Getting started with Crewlytics Financials</h1>
+        <p class="updated">Last updated: December&nbsp;15,&nbsp;2026</p>
+      </div>
+    </header>
+
+    <!--
+      Guide content. Describe only what ships: every step, label and limit
+      here matched the dashboard on 2026-12-15. The per-person upload pace
+      and daily page limits are left out on purpose (owner decision of
+      2026-12-15); they are shown in the product only. The price, allowance,
+      overage, 5,000-page stop and trial terms go with Terms sections 3 and 4
+      (crewlytics-terms.html) and the Financials card on index.html. Change
+      them together.
+    -->
+    <main class="legal" id="main">
+      <div class="wrap">
+        <p class="intro">
+          <strong>Crewlytics Financials</strong> shows each job's cost to date
+          against its budget, and reads your vendor invoices, credit memos and
+          rental paperwork. It's an optional add-on that runs on the web
+          dashboard, and it's included in the 30-day free trial. Here are the
+          essentials for admins and project managers, in the order you'll need
+          them.
+        </p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc-title" id="toc-title">On this page</p>
+          <ol>
+            <li><a href="#get-in">Get in</a></li>
+            <li><a href="#set-up">Set up once</a></li>
+            <li><a href="#jobs">Jobs and their costs</a></li>
+            <li><a href="#upload">Upload documents</a></li>
+            <li><a href="#review">Review and confirm</a></li>
+            <li><a href="#everyday">Everyday tasks</a></li>
+            <li><a href="#roles">Who can do what</a></li>
+            <li><a href="#billing">Limits and billing</a></li>
+            <li><a href="#questions">Questions</a></li>
+            <li><a href="#help">Still stuck?</a></li>
+          </ol>
+        </nav>
+
+        <!-- ── Get in ── -->
+        <h2 id="get-in">Get in</h2>
+        <p>
+          Financials runs on the web dashboard, for admins and project managers.
+          Foremen and crew stay in the phone app.
+        </p>
+        <ol class="steps">
+          <li>
+            Sign in to the <strong>phone app</strong> once. The dashboard can't
+            sign you in before that.
+          </li>
+          <li>
+            On a computer, go to
+            <a href="https://app.lantec.ai/dashboard/sign-in">app.lantec.ai</a>
+            and choose <strong>Email me a link</strong> (or
+            <strong>Continue with Microsoft</strong> or <strong>Google</strong>,
+            where shown). Use the same email as in the app.
+          </li>
+        </ol>
+        <p>
+          Already in the phone app? Go to
+          <strong>Profile → Open the web dashboard</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <caption id="cap-menu">The dashboard's menu</caption>
+            <thead>
+              <tr>
+                <th scope="col">Menu</th>
+                <th scope="col">Pages</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Money</th>
+                <td>Overview, Payables, Disputes, Ledger</td>
+              </tr>
+              <tr>
+                <th scope="row">Field</th>
+                <td>Jobs, Equipment, Rentals</td>
+              </tr>
+              <tr>
+                <th scope="row">Inbox</th>
+                <td>Documents, Upload documents, Needs attention</td>
+              </tr>
+              <tr>
+                <th scope="row">Admin</th>
+                <td>Settings, Billing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Help</strong> is at the top right (on a phone, it's the last
+          item in <strong>Menu</strong>).
+        </p>
+
+        <!-- ── Set up once ── -->
+        <h2 id="set-up">Set up once (admins)</h2>
+        <p>
+          An admin does these once. Until pay rates, burden and comp are in,
+          labor shows as <strong>Estimated</strong>. Steps marked “in the app”
+          are in the phone app; the rest are on the dashboard.
+        </p>
+        <ol class="steps">
+          <li>
+            <strong>Time zone:</strong> in the app, Admin → Payroll Settings →
+            Time zone.
+          </li>
+          <li>
+            <strong>Cost codes:</strong> Settings → Cost codes → Start from the
+            starter catalog.
+          </li>
+          <li>
+            <strong>Pay rates:</strong> Settings → Pay rates → Add a pay rate,
+            or Paste pay rates.
+          </li>
+          <li>
+            <strong>Burden and taxes:</strong> Settings → Burden and taxes.
+            Enter your state's SUTA rate, Save burden, then Confirm the burden
+            at the top.
+          </li>
+          <li>
+            <strong>Workers' comp:</strong> Settings → Classifications and comp
+            rates. Add each trade's class and comp rate, then put each person in
+            one.
+          </li>
+          <li>
+            <strong>Project managers:</strong> in the app, Admin → User
+            Management → Add User. Once they've signed in, set their role to
+            Project Manager and add them under Projects → (the project) → Manage
+            Assignments.
+          </li>
+        </ol>
+        <p>Paste boxes take spreadsheet rows with a header row.</p>
+
+        <!-- ── Jobs and their costs ── -->
+        <h2 id="jobs">Jobs and their costs</h2>
+        <p>
+          Jobs are your projects from the phone app. Admins create them there:
+          <strong>Projects → +</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <caption id="cap-jobs">Where to find each job task</caption>
+            <thead>
+              <tr>
+                <th scope="col">To</th>
+                <th scope="col">Go to</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Find a new job</th>
+                <td>Jobs → Show: <strong>All jobs</strong> → <strong>Apply filters</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Add a budget (admins)</th>
+                <td>
+                  The job → <strong>Budget</strong> →
+                  <strong>Add the original budget</strong>, paste the rows →
+                  <strong>Preview</strong> → <strong>Save <var>N</var> rows</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Add a change order (admins)</th>
+                <td>
+                  The job → <strong>Budget</strong> →
+                  <strong>Add a change order or transfer</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">See every cost line</th>
+                <td>The job → <strong>Ledger</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Budget rows need Cost code, Cost type (Labor, Equipment, Material,
+          Subcontract or Other) and Amount.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <caption id="cap-costs">Where job costs come from</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cost</th>
+                <th scope="col">Comes from</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Labor</th>
+                <td>Clock-ins, at each person's pay rate plus burden and comp</td>
+              </tr>
+              <tr>
+                <th scope="row">Invoices</th>
+                <td>Each confirmed invoice line, on its job</td>
+              </tr>
+              <tr>
+                <th scope="row">Rentals</th>
+                <td>Every rental day until the off-rent call</td>
+              </tr>
+              <tr>
+                <th scope="row">Owned equipment</th>
+                <td>Engine hours on site</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each cost shows as <strong>Actual</strong>, <strong>Accrued</strong>
+          (rental time not invoiced yet) or <strong>Estimated</strong> (built on
+          a default rate).
+        </p>
+
+        <!-- ── Upload documents ── -->
+        <h2 id="upload">Upload documents</h2>
+        <p>
+          Admins and project managers: <strong>Upload documents</strong> (under
+          Inbox) → pick the <strong>Kind of document</strong> → drop the files →
+          <strong>Upload</strong>. On a phone, do the same in the phone's
+          browser; the drop area reads
+          <strong>Take a photo or choose files</strong>.
+        </p>
+        <ul>
+          <li>One invoice per file.</li>
+          <li>PDF, JPEG, PNG, TIFF or HEIC.</li>
+          <li>Up to 20 files per upload, 25 MB each.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption id="cap-kinds">What each kind of document becomes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kind</th>
+                <th scope="col">Once an admin confirms it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Vendor invoice</th>
+                <td>Payables, each line on its job</td>
+              </tr>
+              <tr>
+                <th scope="row">Credit memo</th>
+                <td>Payables, to apply to a job or a dispute</td>
+              </tr>
+              <tr>
+                <th scope="row">Corrected invoice</th>
+                <td>Replaces the original invoice</td>
+              </tr>
+              <tr>
+                <th scope="row">Rental agreement</th>
+                <td>The rental's rates</td>
+              </tr>
+              <tr>
+                <th scope="row">Delivery or return ticket</th>
+                <td>The machine it's for</td>
+              </tr>
+              <tr>
+                <th scope="row">Equipment purchase invoice</th>
+                <td>Your owned equipment</td>
+              </tr>
+              <tr>
+                <th scope="row">Workers' comp Information Page</th>
+                <td>Comp rates (only admins see this kind)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          There's no kind for receipts, lien waivers, subcontracts, customer
+          contracts or insurance certificates.
+        </p>
+
+        <!-- ── Review and confirm ── -->
+        <h2 id="review">Review and confirm (admins)</h2>
+        <div class="callout">
+          <strong>Nothing posts until an admin confirms it.</strong> Reading
+          usually takes under a minute; no email is sent.
+        </div>
+
+        <h3 id="path-title">A document's path</h3>
+        <p>
+          The <strong>Status</strong> column on <strong>Documents</strong> shows
+          where each one is.
+        </p>
+        <ol class="flow" aria-labelledby="path-title">
+          <li>
+            <span class="flow-status">You upload</span>
+          </li>
+          <li>
+            <span class="flow-status">In line to be read</span>
+          </li>
+          <li>
+            <span class="flow-status">Being read</span>
+            <p class="flow-exception">
+              <span class="tag">Exception</span>
+              <strong>Couldn't be read:</strong> an admin chooses
+              <strong>Read it again</strong> or <strong>Type it in</strong>.
+            </p>
+          </li>
+          <li>
+            <span class="flow-status">Ready to review</span>
+            <p class="flow-exception">
+              <span class="tag">Exception</span>
+              <strong>Looks like a copy:</strong> an admin chooses
+              <strong>File as a copy</strong>. It counts $0.
+            </p>
+          </li>
+          <li>
+            <span class="flow-status">Confirmed</span>
+            <span class="flow-detail">An admin confirms it, and it posts to the job.</span>
+          </li>
+        </ol>
+
+        <h3>Confirm a document</h3>
+        <ol class="steps">
+          <li>
+            <strong>Documents</strong> → open one marked
+            <strong>Ready to review</strong>.
+          </li>
+          <li>
+            Fix any value tagged <strong>Check this</strong> (compare with
+            <strong>Open the original</strong>).
+          </li>
+          <li>
+            Set each line's <strong>Job</strong>, <strong>Cost code</strong> and
+            <strong>Cost type</strong>, or all at once with
+            <strong>Code every line</strong>.
+          </li>
+          <li>
+            <strong>Confirm and post</strong>. Other kinds have their own
+            button, such as <strong>Confirm the ticket</strong>.
+          </li>
+        </ol>
+        <p>
+          A wrong upload, like a statement or a quote:
+          <strong>Reject the document</strong>. Project managers can see the
+          values; only admins confirm.
+        </p>
+
+        <!-- ── Everyday tasks ── -->
+        <h2 id="everyday">Everyday tasks</h2>
+        <p>
+          Start at <strong>Needs attention</strong>: it lists what needs a
+          decision, each with a link to the fix.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <caption id="cap-tasks">Everyday tasks: where and who</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Where</th>
+                <th scope="col">Who</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Record bills you've paid</th>
+                <td>Payables → <strong>Mark paid</strong> or <strong>Pay bills</strong></td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <th scope="row">Check a rental bill</th>
+                <td>Payables → the invoice's row → <strong>Reconcile</strong></td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <th scope="row">Dispute an overcharge</th>
+                <td>
+                  Reconcile → <strong>Dispute the variance</strong> →
+                  <strong>Generate dispute packet</strong>; then
+                  <strong>Download the packet PDF</strong>, email it,
+                  <strong>Mark it sent</strong>
+                </td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <th scope="row">Record a vendor's credit</th>
+                <td>Disputes → the dispute → <strong>Record a credit</strong></td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <th scope="row">Record an off-rent call</th>
+                <td>Rentals → the rental → <strong>Record the call</strong></td>
+                <td>Admin, project manager</td>
+              </tr>
+              <tr>
+                <th scope="row">Set a rental's rates</th>
+                <td>Rentals → the rental → <strong>Agreement rates</strong></td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <th scope="row">Download a spreadsheet</th>
+                <td>
+                  <strong>Download CSV (opens in Excel)</strong> on Payables,
+                  Ledger or Disputes
+                </td>
+                <td>Admin, project manager</td>
+              </tr>
+              <tr>
+                <th scope="row">Download all your data</th>
+                <td>Billing → <strong>Download your company's data</strong></td>
+                <td>Admin</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Financials only records payments; it never pays or emails vendors.
+          Payroll files come from the phone app: Admin → Payroll Export.
+        </p>
+
+        <!-- ── Who can do what ── -->
+        <h2 id="roles">Who can do what</h2>
+        <div class="table-wrap">
+          <table>
+            <caption id="cap-roles">What admins and project managers can do</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Admin</th>
+                <th scope="col">Project manager</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">See job costs, payables and disputes</th>
+                <td>All jobs</td>
+                <td>Their jobs</td>
+              </tr>
+              <tr>
+                <th scope="row">Upload documents</th>
+                <td><span class="mark-yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span class="visually-hidden">Yes</span></td>
+                <td><span class="mark-yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span class="visually-hidden">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Confirm documents</th>
+                <td><span class="mark-yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span class="visually-hidden">Yes</span></td>
+                <td><span class="mark-no" aria-hidden="true">—</span><span class="visually-hidden">No</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Change budgets, rates and settings</th>
+                <td><span class="mark-yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span class="visually-hidden">Yes</span></td>
+                <td>View only</td>
+              </tr>
+              <tr>
+                <th scope="row">Record payments and work disputes</th>
+                <td><span class="mark-yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span class="visually-hidden">Yes</span></td>
+                <td><span class="mark-no" aria-hidden="true">—</span><span class="visually-hidden">No</span></td>
+              </tr>
+              <tr>
+                <th scope="row">See wages</th>
+                <td><span class="mark-yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span class="visually-hidden">Yes</span></td>
+                <td><span class="mark-no" aria-hidden="true">—</span><span class="visually-hidden">No</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Record off-rent calls</th>
+                <td><span class="mark-yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span class="visually-hidden">Yes</span></td>
+                <td><span class="mark-yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span class="visually-hidden">Yes</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Foremen and employees can't open the dashboard. Only the company owner
+          adds, keeps or removes Financials, on <strong>Billing</strong>.
+        </p>
+
+        <!-- ── Limits and billing ── -->
+        <h2 id="billing">Limits and billing</h2>
+        <p>
+          $149 a month for the whole company, with 1,000 pages included. No
+          per-person charge.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <caption id="cap-limits">Financials limits</caption>
+            <thead>
+              <tr>
+                <th scope="col">What</th>
+                <th scope="col">Limit</th>
+                <th scope="col">Counted per</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Pages included</th>
+                <td>1,000 a month, then $0.10 a page</td>
+                <td>Company</td>
+              </tr>
+              <tr>
+                <th scope="row">Safety stop</th>
+                <td>
+                  Reading pauses at 5,000 billable pages a month; admins are
+                  emailed
+                </td>
+                <td>Company</td>
+              </tr>
+              <tr>
+                <th scope="row">File size</th>
+                <td>25 MB</td>
+                <td>File</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Trial (30 days):</strong> Financials is included, for up to
+          25 documents and 100 pages in all, reading the first 25 pages of each
+          document. Trials without a card share a smaller monthly reading pool.
+        </p>
+        <p>
+          <strong>After the trial:</strong> a card on file is charged for your
+          users unless you cancel. Financials continues only if the owner
+          chooses <strong>Keep Financials</strong> on Billing.
+        </p>
+        <p>
+          <strong>Users:</strong> everyone who can sign in counts as one; $49 a
+          month covers the first 10 (see <a href="/#pricing">Pricing</a>).
+        </p>
+        <p>
+          The full rules are in the
+          <a href="crewlytics-terms.html">Subscription Terms</a>.
+        </p>
+
+        <!-- ── Questions ── -->
+        <h2 id="questions">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>I can't sign in to the dashboard</summary>
+            <p>
+              Sign in to the phone app once first, with the same email. A
+              sign-in link works once, for 15 minutes; check your junk folder.
+            </p>
+          </details>
+          <details>
+            <summary>My new project isn't under Jobs</summary>
+            <p>
+              Set <strong>Show</strong> to <strong>All jobs</strong> and choose
+              <strong>Apply filters</strong>. A job counts as active once it has
+              a budget or a cost in the last 30 days.
+            </p>
+          </details>
+          <details>
+            <summary>A project manager sees no jobs</summary>
+            <p>
+              An admin adds them to each project in the phone app: Projects →
+              (the project) → Manage Assignments → Add.
+            </p>
+          </details>
+          <details>
+            <summary>Why do some costs say Estimated?</summary>
+            <p>
+              They use a default rate. Add pay rates, burden and comp classes
+              (see <a href="#set-up">Set up once</a>).
+            </p>
+          </details>
+          <details>
+            <summary>Can foremen upload tickets?</summary>
+            <p>
+              No. They hand paper tickets to the office, where an admin or
+              project manager photographs them from a phone browser.
+            </p>
+          </details>
+          <details>
+            <summary>Is the dashboard in Spanish?</summary>
+            <p>No, it's in English. The phone app has Spanish.</p>
+          </details>
+          <details>
+            <summary>
+              I got a “New sign-in to your Crewlytics dashboard” email
+            </summary>
+            <p>
+              That's expected the first time you sign in with Microsoft or
+              Google.
+            </p>
+          </details>
+          <details>
+            <summary>What happens if Financials ends?</summary>
+            <p>
+              It's view-only for 90 days, so you can still read and download
+              your figures.
+            </p>
+          </details>
+        </div>
+
+        <!-- ── Still stuck? ── -->
+        <h2 id="help">Still stuck?</h2>
+        <p>
+          Open <strong>Help</strong> on the dashboard, or write to
+          <a href="mailto:support.lantec@gmail.com">support.lantec@gmail.com</a>.
+          We usually reply within 2 business days.
+        </p>
+      </div>
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer>
+      <div class="wrap">
+        <ul class="foot-docs">
+          <li><a href="/">LanTec AI home</a></li>
+          <li><a href="privacy.html">LanTec Privacy</a></li>
+          <li><a href="crewlytics-privacy.html">Crewlytics App Privacy</a></li>
+          <li><a href="crewlytics-terms.html">Subscription Terms</a></li>
+          <li><a href="crewlytics-accessibility.html">Accessibility</a></li>
+          <li><a href="delete-account.html">Delete your account</a></li>
+          <li><a href="data-request.html">Request your data</a></li>
+        </ul>
+
+        <div class="foot-bottom">
+          <p style="margin: 0">
+            &copy; <span id="year">2026</span> LanTec&nbsp;AI&nbsp;LLC. All rights
+            reserved.
+          </p>
+          <p style="margin: 0">
+            <a href="mailto:support.lantec@gmail.com">support.lantec@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Auto-update the copyright year.
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    </script>
+  </body>
+</html>
