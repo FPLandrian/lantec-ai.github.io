@@ -350,7 +350,7 @@
         background: var(--panel-2);
         border: 1px solid var(--line);
         border-radius: 12px;
-        padding: 18px 22px 8px;
+        padding: 18px 20px 20px;
         margin: 28px 0 8px;
       }
       .legal .toc-title {
@@ -361,20 +361,91 @@
         text-transform: uppercase;
         color: var(--cyan-700);
       }
+      /* Each section is a button: two columns where they fit, one on a
+         phone. The number sits on --grad-button like the setup steps' (white
+         at 5.3:1 or more) and is hidden from screen readers, so each link is
+         read by its section name alone. */
       .toc ol {
         margin: 0;
         padding: 0;
         list-style: none;
-        columns: 2;
-        column-gap: 32px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: 10px;
       }
       .legal .toc li {
         padding-left: 0;
-        margin-bottom: 10px;
-        break-inside: avoid;
+        margin: 0;
       }
       .legal .toc li::before {
         content: none;
+      }
+      .legal .toc a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        height: 100%;
+        padding: 9px 16px 9px 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+        color: var(--ink);
+        font-weight: 650;
+        line-height: 1.3;
+        text-decoration: none;
+        transition: transform 0.14s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .legal .toc a:hover {
+        border-color: var(--cyan-500);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+      }
+      .legal .toc a:focus-visible {
+        border-radius: 12px;
+      }
+      .toc .toc-n {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--grad-button);
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .toc .toc-label {
+        flex: 1;
+      }
+      /* A down chevron: the link jumps further down this page. */
+      .toc a::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        margin: -4px 2px 0 0;
+        border-right: 2px solid var(--muted);
+        border-bottom: 2px solid var(--muted);
+        transform: rotate(45deg);
+        transition: border-color 0.2s ease;
+      }
+      .toc a:hover::after {
+        border-color: var(--cyan-700);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .legal .toc a,
+        .toc a::after {
+          transition: none;
+        }
+        .legal .toc a:hover {
+          transform: none;
+        }
       }
 
       /* Numbered steps, as on the data request pages. The number sits on
@@ -641,7 +712,7 @@
           padding: 44px 0 64px;
         }
         .toc ol {
-          columns: 1;
+          gap: 8px;
         }
         .legal table {
           font-size: 0.9rem;
@@ -697,16 +768,16 @@
         <nav class="toc" aria-labelledby="toc-title">
           <p class="toc-title" id="toc-title">On this page</p>
           <ol>
-            <li><a href="#get-in">Get in</a></li>
-            <li><a href="#set-up">Set up once</a></li>
-            <li><a href="#jobs">Jobs and their costs</a></li>
-            <li><a href="#upload">Upload documents</a></li>
-            <li><a href="#review">Review and confirm</a></li>
-            <li><a href="#everyday">Everyday tasks</a></li>
-            <li><a href="#roles">Who can do what</a></li>
-            <li><a href="#billing">Limits and billing</a></li>
-            <li><a href="#questions">Questions</a></li>
-            <li><a href="#help">Still stuck?</a></li>
+            <li><a href="#get-in"><span class="toc-n" aria-hidden="true">1</span><span class="toc-label">Get in</span></a></li>
+            <li><a href="#set-up"><span class="toc-n" aria-hidden="true">2</span><span class="toc-label">Set up once</span></a></li>
+            <li><a href="#jobs"><span class="toc-n" aria-hidden="true">3</span><span class="toc-label">Jobs and their costs</span></a></li>
+            <li><a href="#upload"><span class="toc-n" aria-hidden="true">4</span><span class="toc-label">Upload documents</span></a></li>
+            <li><a href="#review"><span class="toc-n" aria-hidden="true">5</span><span class="toc-label">Review and confirm</span></a></li>
+            <li><a href="#everyday"><span class="toc-n" aria-hidden="true">6</span><span class="toc-label">Everyday tasks</span></a></li>
+            <li><a href="#roles"><span class="toc-n" aria-hidden="true">7</span><span class="toc-label">Who can do what</span></a></li>
+            <li><a href="#billing"><span class="toc-n" aria-hidden="true">8</span><span class="toc-label">Limits and billing</span></a></li>
+            <li><a href="#questions"><span class="toc-n" aria-hidden="true">9</span><span class="toc-label">Questions</span></a></li>
+            <li><a href="#help"><span class="toc-n" aria-hidden="true">10</span><span class="toc-label">Still stuck?</span></a></li>
           </ol>
         </nav>
 

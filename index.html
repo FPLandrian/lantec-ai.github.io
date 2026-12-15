@@ -1225,6 +1225,12 @@
         transform: translateY(-2px);
         box-shadow: var(--shadow-sm);
       }
+      /* The add-on card spans both plans, so its guide button keeps its
+         own width instead of stretching across the card. */
+      .plan-addon .btn {
+        width: auto;
+        align-self: flex-start;
+      }
       .plan-after {
         margin: -10px 0 0;
         text-align: center;
@@ -2093,9 +2099,9 @@
               and the app's FINANCIALS_MONTHLY_CENTS, PAGE_ALLOWANCE_PER_MONTH,
               PAGE_OVERAGE_CENTS and PAGE_SAFETY_HOLD_PER_MONTH. Change all
               four places together.
-              Information only: no button, no link, no data-checkout, no
-              data-fill (the dashboard and getting-started guide links are
-              information too). The "Included in your 30-day free trial" line is true
+              Information only: no checkout button, no data-checkout, no
+              data-fill. The dashboard link and the getting-started guide
+              button only inform. The "Included in your 30-day free trial" line is true
               only while the live Payment Link starts the 30-day trial (the
               go-live of 2026-11-24, step C8). If that link ever goes back to
               a paid checkout, take the line out.
@@ -2136,9 +2142,10 @@
                 <a href="https://app.lantec.ai/dashboard/sign-in">app.lantec.ai</a>.
                 Your company's owner adds it from the dashboard's Billing page.
               </p>
-              <p class="plan-after">
-                <a href="crewlytics-financials-guide.html">How Financials works: the getting-started guide</a>
-              </p>
+              <a class="btn btn-outline" href="crewlytics-financials-guide.html">
+                Read the Financials guide
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
             </article>
           </div>
 
