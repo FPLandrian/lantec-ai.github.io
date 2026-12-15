@@ -511,6 +511,13 @@
         color: var(--ink);
         font-weight: 700;
       }
+      /* The first step is your action, not a Status value, so it has no
+         pill. The padding lines it up with its dot like a pill's text. */
+      .flow-start {
+        display: inline-block;
+        padding: 5px 0;
+        color: var(--ink);
+      }
       .flow-detail {
         display: block;
         margin-top: 4px;
@@ -934,7 +941,7 @@
               </tr>
               <tr>
                 <th scope="row">Workers' comp Information Page</th>
-                <td>Comp rates (only admins see this kind)</td>
+                <td>Comp rates (only admins see it)</td>
               </tr>
             </tbody>
           </table>
@@ -958,7 +965,7 @@
         </p>
         <ol class="flow" aria-labelledby="path-title">
           <li>
-            <span class="flow-status">You upload</span>
+            <span class="flow-start">You upload</span>
           </li>
           <li>
             <span class="flow-status">In line to be read</span>
@@ -1018,7 +1025,9 @@
           decision, each with a link to the fix.
         </p>
 
-        <div class="table-wrap">
+        <!-- At 320px wide this table is a few pixels wider than its frame,
+             so the frame takes keyboard focus to scroll. The others fit. -->
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-tasks">
           <table>
             <caption id="cap-tasks">Everyday tasks: where and who</caption>
             <thead>
