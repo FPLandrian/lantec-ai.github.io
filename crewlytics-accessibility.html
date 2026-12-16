@@ -422,8 +422,8 @@
         <div class="callout">
           <strong>In short:</strong> Crewlytics targets
           <strong>WCAG&nbsp;2.1 Level&nbsp;AA</strong> and
-          <strong>partially conforms</strong> to it; the gaps we know of are
-          listed below. If you hit a barrier, email
+          <strong>partially conforms</strong> to it; the main gaps we know of
+          are listed below. If you hit a barrier, email
           <a href="mailto:support.lantec@gmail.com">support.lantec@gmail.com</a>
           and we will work with you directly.
         </div>
@@ -435,18 +435,23 @@
           <strong>Crewlytics web dashboard</strong>, in English; and the other
           pages Crewlytics shows in a browser, such as the billing pages and the
           pages you see while signing in to the app. It does not cover screens
-          run by other companies, such as Microsoft, Google, and Apple sign-in,
-          Stripe's checkout pages, and Cloudflare's bot check on the
-          sample-company form, or this website, lantec.ai.
+          that other companies run: Microsoft, Google, and Apple sign-in;
+          Stripe's checkout page and billing portal; and Cloudflare's bot check
+          on the form for trying a sample company. This website, lantec.ai, is
+          not covered either, but you can report a problem with it the same way
+          (see Feedback and getting help).
         </p>
 
         <h2><span class="n">2.</span>Accessibility features</h2>
         <ul>
           <li>
-            <strong>Screen readers</strong> — the app works with VoiceOver
-            (iPhone) and TalkBack (Android). A screen's title is announced when it opens,
-            a dialog or sheet takes focus and gives it back when it closes, and
-            many errors and results are announced.
+            <strong>Screen readers</strong> — the app is built on the phone's
+            own accessibility features, for VoiceOver (iPhone) and TalkBack
+            (Android). It is built to announce a screen's title when the screen
+            opens, to move focus into many of its dialogs and sheets and back
+            when they close, and to announce many errors and confirmations. No
+            full check of the main tasks with either screen reader is on record
+            yet (see Conformance status).
           </li>
           <li>
             <strong>Text size</strong> — the app follows your phone's text size,
@@ -548,8 +553,13 @@
             included, until you open or dismiss it.
           </li>
           <li>
-            <strong>Portrait and iPhone only.</strong> On phones the app works
-            in portrait only, and on iPad it runs as an iPhone app.
+            <strong>Jobsite address message.</strong> On iPhone, VoiceOver is
+            not told when the jobsite form shows that an address is far from
+            the fence; the message is on screen.
+          </li>
+          <li>
+            <strong>Portrait only, and no iPad layout.</strong> On phones the
+            app works in portrait only, and on iPad it runs as an iPhone app.
           </li>
           <li>
             <strong>Language.</strong> When the app's language differs from your
@@ -558,8 +568,9 @@
           </li>
           <li>
             <strong>Not yet verified.</strong> Every screen at iOS's largest
-            text sizes, tap target size in the app, and keyboard-only use. Not
-            every control has a "double-tap to…" hint.
+            text sizes, tap target size in the app, keyboard-only use, and
+            whether the app's status labels rely on color alone. Not every
+            control has a "double-tap to…" hint.
           </li>
           <li>
             <strong>Files and other pages.</strong> The dispute packet PDF has
@@ -571,10 +582,13 @@
 
         <h2><span class="n">5.</span>Assistive technologies</h2>
         <p>
-          The dashboard is tested automatically in the browser engines behind
-          Chrome and Safari, but not in Firefox or with desktop screen readers
-          such as NVDA, JAWS, or Narrator. If your assistive technology does not
-          work with Crewlytics, please tell us.
+          The app is built for VoiceOver on iPhone and TalkBack on Android; no
+          full check with either is on record yet (see Conformance status). The
+          dashboard is tested automatically in the browser engines behind
+          Chrome and Safari, but not in Firefox, and no screen reader
+          (VoiceOver, TalkBack, NVDA, JAWS, or Narrator) has been used on it
+          yet. If your assistive technology does not work with Crewlytics,
+          please tell us.
         </p>
 
         <h2><span class="n">6.</span>Feedback and getting help</h2>
