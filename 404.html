@@ -418,7 +418,7 @@
 
         <div class="foot-bottom">
           <p style="margin: 0">
-            &copy; 2026 LanTec&nbsp;AI&nbsp;LLC. All rights reserved.
+            &copy; <span id="year">2026</span> LanTec&nbsp;AI&nbsp;LLC. All rights reserved.
           </p>
           <p style="margin: 0">
             <a href="mailto:support.lantec@gmail.com">support.lantec@gmail.com</a>
@@ -426,5 +426,11 @@
         </div>
       </div>
     </footer>
+    <script>
+      // Copyright: 2026 is the year of first publication; from 2027 the footer shows a range (2026–2027).
+      var yearEl = document.getElementById("year");
+      var thisYear = new Date().getFullYear();
+      if (yearEl && thisYear > 2026) yearEl.textContent = "2026\u2013" + thisYear;
+    </script>
   </body>
 </html>
