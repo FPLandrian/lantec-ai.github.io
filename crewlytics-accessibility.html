@@ -405,7 +405,7 @@
       <div class="wrap">
         <span class="kicker">Accessibility</span>
         <h1>Crewlytics Accessibility Statement</h1>
-        <p class="updated">Last updated: November&nbsp;18,&nbsp;2026</p>
+        <p class="updated">Last updated: December&nbsp;16,&nbsp;2026</p>
       </div>
     </header>
 
@@ -415,163 +415,188 @@
         <p class="intro">
           Crewlytics is built for people working on jobsites, in trucks, and in
           bright sunlight — conditions where accessible design helps everyone.
-          This statement describes the accessibility features the app supports,
-          where we stand on formal conformance, what is not done yet, and how to
-          reach a human if something does not work for you.
+          Here is what the app and the web dashboard support, how we check them,
+          what is not done yet, and how to reach a person.
         </p>
 
         <div class="callout">
-          <strong>In short:</strong> Crewlytics is designed and built to target
-          <strong>WCAG&nbsp;2.1 Level&nbsp;AA</strong>. Automated accessibility
-          checks run on every change to the app and block release if they fail.
-          A full manual screen-reader audit is in progress, and we will publish
-          the results here when it is complete. If you hit a barrier, email
+          <strong>In short:</strong> Crewlytics targets
+          <strong>WCAG&nbsp;2.1 Level&nbsp;AA</strong> and
+          <strong>partially conforms</strong> to it; the gaps we know of are
+          listed below. If you hit a barrier, email
           <a href="mailto:support.lantec@gmail.com">support.lantec@gmail.com</a>
           and we will work with you directly.
         </div>
 
         <h2><span class="n">1.</span>What this covers</h2>
         <p>
-          This statement applies to the <strong>Crewlytics mobile app</strong>
-          for iOS and Android, and to this website at lantec.ai. The
-          <strong>Crewlytics web dashboard</strong>, which you open in a web
-          browser, is not covered by this statement. If something in the
-          dashboard does not work for you, email
-          <a href="mailto:support.lantec@gmail.com">support.lantec@gmail.com</a>
-          and we will work with you directly. Crewlytics is used by businesses
-          and their staff; you typically access it through an account created by
-          your employer.
+          This statement covers the <strong>Crewlytics mobile app</strong> for
+          iPhone and Android, in English and Spanish; the
+          <strong>Crewlytics web dashboard</strong>, in English; and the other
+          pages Crewlytics shows in a browser, such as the billing pages and the
+          pages you see while signing in to the app. It does not cover screens
+          run by other companies, such as Microsoft, Google, and Apple sign-in,
+          Stripe's checkout pages, and Cloudflare's bot check on the
+          sample-company form, or this website, lantec.ai.
         </p>
 
         <h2><span class="n">2.</span>Accessibility features</h2>
-        <p>The app supports the following today:</p>
         <ul>
           <li>
-            <strong>Screen readers</strong> — every interactive element carries
-            an accessible name, role, and state for VoiceOver (iOS) and TalkBack
-            (Android). This is enforced automatically: ten screen-reader lint
-            rules run as errors across the whole codebase, so a control without
-            proper accessibility information cannot be merged.
+            <strong>Screen readers</strong> — the app works with VoiceOver
+            (iPhone) and TalkBack (Android). A screen's title is announced when it opens,
+            a dialog or sheet takes focus and gives it back when it closes, and
+            many errors and results are announced.
           </li>
           <li>
-            <strong>Larger text</strong> — the app honors your device's text
-            size setting (Dynamic Type on iOS, font scale on Android). Body text
-            uses no fixed pixel sizes.
+            <strong>Text size</strong> — the app follows your phone's text size,
+            and some screens change their layout for large text. Only the Sign
+            in with Apple button and the Time Clock tile labels limit how large
+            their text grows.
           </li>
           <li>
-            <strong>Sufficient contrast</strong> — text meets a contrast ratio of
-            at least 4.5:1 against its background (3:1 for large text), and
-            meaningful icons, borders, and focus indicators meet at least 3:1.
-            Every color pair in the interface has been measured, not estimated.
+            <strong>Dark mode</strong> — choose Light, Dark, or System (which
+            follows your phone) under Appearance on the Profile screen. The
+            dashboard has the same three themes.
           </li>
           <li>
-            <strong>Never color alone</strong> — status, selection, and
-            validation are conveyed with an icon and text as well as color, so
-            the interface works with any form of color blindness.
+            <strong>Reduce Motion</strong> — when it is on, the app's dialogs
+            and sheets fade (iPhone) or appear without animation (Android)
+            instead of sliding, the chat banner does not move, and the
+            voice-entry microphone does not pulse.
           </li>
           <li>
-            <strong>Reduced motion</strong> — when your device's reduce-motion
-            setting is on, the microphone on the voice-entry screen stops
-            pulsing while you record, and people on the Crew screen move to
-            their new sections without animating.
+            <strong>Time to read the chat banner</strong> — on Android it stays
+            up as long as your "Time to take action" setting asks, and with
+            VoiceOver or TalkBack on, until you open or dismiss it.
           </li>
           <li>
-            <strong>Spoken status changes</strong> — validation errors, async
-            successes, and busy states are announced rather than only shown, so a
-            screen-reader user is never left waiting on a silent screen.
+            <strong>Autofill</strong> — fields that ask for your own name, email
+            address, or phone number tell your phone's autofill what they are
+            for.
           </li>
           <li>
-            <strong>Predictable focus</strong> — dialogs trap focus deliberately
-            and always release it, and focus order follows reading order.
+            <strong>Dashboard session warning</strong> — two minutes before an
+            hour without use ends your session, a dialog warns you;
+            <strong>Stay signed in</strong>, or Escape, extends it as often as
+            you need. This is designed to meet WCAG's option to extend a time
+            limit (success criterion 2.2.1), but has not yet been checked with a
+            screen reader.
           </li>
           <li>
-            <strong>Voice entry is never the only path</strong> — every action
-            that can be performed by voice can also be typed. Voice is offered as
-            a convenience, not a requirement.
+            <strong>Dashboard keyboard and display</strong> — a skip link to the
+            main content, navigation that marks the current page, visible focus
+            rings, and styles for forced-colors modes such as Windows contrast
+            themes.
+          </li>
+          <li>
+            <strong>Contrast and color</strong> — the colors the app and the
+            dashboard are built from are tested in light and dark: 4.5:1 for
+            text and 3:1 for icons and marks, apart from a few chart shades and
+            one status color on the dashboard, which always come with a label or
+            an icon. The dashboard never shows a status by color alone.
+          </li>
+          <li>
+            <strong>Voice entry is optional</strong> — equipment details can be
+            typed instead, on the same screen.
           </li>
         </ul>
 
         <h2><span class="n">3.</span>Conformance status</h2>
         <p>
-          Crewlytics is designed and built to target
-          <strong>WCAG&nbsp;2.1 Level&nbsp;AA</strong>. We want to be precise
-          about what that means today, because "accessible" is a claim that
-          should come with evidence:
+          Crewlytics <strong>partially conforms</strong> to WCAG&nbsp;2.1
+          Level&nbsp;AA: some parts are known not to meet it (see Known
+          limitations), and it has not been fully evaluated. This is our own
+          assessment; no outside audit has been done.
         </p>
         <ul>
           <li>
-            <strong>Automated checks: complete and enforced.</strong> Ten of the
-            eleven available React Native accessibility lint rules run at error
-            severity across the app's entire codebase, plus automated contrast
-            measurement of the app's colors. These block merges — they are not
-            advisory.
+            <strong>Automated checks</strong> run on proposed code changes:
+            checks of the app's accessibility information and colors, an
+            automated accessibility scanner over every dashboard page and our
+            other browser pages, and browser and contrast tests of the
+            dashboard.
           </li>
           <li>
-            <strong>Manual screen-reader audit: in progress.</strong> Automated
-            tooling proves that accessibility information is present and valid.
-            It cannot prove that a whole workflow is comfortable to complete with
-            VoiceOver or Voice Control. That verification is under way, screen by
-            screen, and we will publish the results and a
-            <abbr title="Voluntary Product Accessibility Template">VPAT</abbr>
-            here when it is finished.
+            <strong>A screen-reader check before every app store release.</strong>
+            Since December 15, 2026, a check of the app's main tasks with
+            TalkBack, run on an Android emulator, is required before each App
+            Store or Google Play release; a VoiceOver check on an iPhone is
+            recommended. None is on record yet.
           </li>
         </ul>
-        <p>
-          We would rather tell you an audit is in progress than claim a
-          conformance level we have not finished verifying.
-        </p>
 
         <h2><span class="n">4.</span>Known limitations</h2>
-        <p>Things we know are not done yet:</p>
         <ul>
           <li>
-            <strong>Accessibility hints are not universal.</strong> Controls all
-            have accessible names, roles, and states; supplementary hints — the
-            longer "double tap to…" descriptions — are present in many places but
-            not everywhere. Hints are optional under WCAG, and we are adding them
-            as we revisit each screen.
+            <strong>Dashboard time limits.</strong> Sessions also end 12 hours
+            after sign-in (1 hour when opened from the app), with a 10-minute
+            warning; only signing in again extends them. They are short on
+            purpose, for security, and do not meet WCAG's timing requirement.
+            Unsaved typing is lost, and with JavaScript off there is no
+            warning.
           </li>
           <li>
-            <strong>Some animations still play.</strong> When a chat message
-            arrives while the app is open, a banner slides down from the top of
-            the screen even when your device's reduce-motion setting is on. On
-            iPhone, several pop-up screens, such as pickers, the clock-out
-            confirmation, and the email sign-in sheet, also still slide up from
-            the bottom when Reduce Motion is on.
+            <strong>Documents status updates.</strong> On the Documents, upload,
+            and review pages, a document's status updates on its own for up to
+            10 minutes, and the updates cannot be paused.
           </li>
           <li>
-            <strong>iPad layout.</strong> The current iOS release is built for
-            iPhone. iPad support is planned for a future version.
+            <strong>Chat banner.</strong> On iPhone without VoiceOver, it closes
+            after 4.5 seconds; the message stays in the conversation. With a
+            screen reader on, it covers the top of the screen, header buttons
+            included, until you open or dismiss it.
+          </li>
+          <li>
+            <strong>Portrait and iPhone only.</strong> On phones the app works
+            in portrait only, and on iPad it runs as an iPhone app.
+          </li>
+          <li>
+            <strong>Language.</strong> When the app's language differs from your
+            phone's, VoiceOver and TalkBack keep your phone's voice. The
+            dashboard is in English only.
+          </li>
+          <li>
+            <strong>Not yet verified.</strong> Every screen at iOS's largest
+            text sizes, tap target size in the app, and keyboard-only use. Not
+            every control has a "double-tap to…" hint.
+          </li>
+          <li>
+            <strong>Files and other pages.</strong> The dispute packet PDF has
+            no tags for screen readers, and exports and emails have not been
+            evaluated. The billing and app sign-in pages have been checked only
+            automatically, not in a browser or with a screen reader.
           </li>
         </ul>
 
         <h2><span class="n">5.</span>Assistive technologies</h2>
         <p>
-          Crewlytics is developed against VoiceOver on iOS and TalkBack on
-          Android, on current and previous major OS versions. The website is
-          developed against NVDA and VoiceOver in current browsers. If you use a
-          different assistive technology and something does not work, please tell
-          us — we would like to hear about it specifically.
+          The dashboard is tested automatically in the browser engines behind
+          Chrome and Safari, but not in Firefox or with desktop screen readers
+          such as NVDA, JAWS, or Narrator. If your assistive technology does not
+          work with Crewlytics, please tell us.
         </p>
 
         <h2><span class="n">6.</span>Feedback and getting help</h2>
         <p>
-          If any part of Crewlytics is difficult or impossible for you to use, we
-          want to know. Email
+          If any part of Crewlytics or this website is difficult or impossible
+          for you to use, email
           <a href="mailto:support.lantec@gmail.com">support.lantec@gmail.com</a>
-          with what you were trying to do, the device and assistive technology
-          you were using, and what happened. We usually reply within 2
-          business days.
+          with the screen or page, what you were trying to do, your device and
+          any assistive technology, and what happened. We usually reply within 2
+          business days. In the app, Help &amp; support (the "?" on Home, or the
+          card on Profile) also has a contact form; on the dashboard, Help shows
+          the same address.
         </p>
         <p>
-          If you need an accommodation to complete a task in the app while we fix
-          the underlying issue, say so in your message and we will work out a way
-          to get it done.
+          We will work to fix the barrier you report. If you need to complete a
+          task in the meantime, say so in your message and we will work out a
+          way to get it done.
         </p>
 
         <h2><span class="n">7.</span>Changes to this statement</h2>
         <p>
-          We update this page as features ship and as audit results come in. The
+          We update this page as features ship and as check results come in. The
           date at the top reflects the most recent revision.
         </p>
       </div>
