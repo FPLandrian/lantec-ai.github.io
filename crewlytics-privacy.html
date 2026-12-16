@@ -1064,9 +1064,10 @@
     </footer>
 
     <script>
-      // Auto-update the copyright year.
+      // Copyright: 2026 is the year of first publication; from 2027 the footer shows a range (2026–2027).
       var yearEl = document.getElementById("year");
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      var thisYear = new Date().getFullYear();
+      if (yearEl && thisYear > 2026) yearEl.textContent = "2026\u2013" + thisYear;
     </script>
   </body>
 </html>
