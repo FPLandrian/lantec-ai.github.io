@@ -2093,12 +2093,15 @@
 
             <!--
               Financials add-on. The numbers ($149 a month, 1,000 pages a
-              month included, $0.10 a page after that, reading stops at 5,000
-              pages a month) mirror Terms section 4 (crewlytics-terms.html),
-              the Limits and billing section of crewlytics-financials-guide.html
-              and the app's FINANCIALS_MONTHLY_CENTS, PAGE_ALLOWANCE_PER_MONTH,
-              PAGE_OVERAGE_CENTS and PAGE_SAFETY_HOLD_PER_MONTH. Change all
-              four places together.
+              month included, $0.10 a page after that) mirror Terms section 4
+              (crewlytics-terms.html), the Limits and billing section of
+              crewlytics-financials-guide.html and the app's
+              FINANCIALS_MONTHLY_CENTS, PAGE_ALLOWANCE_PER_MONTH and
+              PAGE_OVERAGE_CENTS. Change all four places together. The card
+              names no monthly maximum on purpose: reading pauses at 5,000
+              billable pages a month (PAGE_SAFETY_HOLD_PER_MONTH, Terms section
+              4 and the guide), but reads already under way can finish past
+              it and are billed, so "up to 5,000 pages" would not be true.
               Information only: no checkout button, no data-checkout, no
               data-fill. The dashboard link and the getting-started guide
               button only inform. The "Included in your 30-day free trial" line is true
@@ -2121,8 +2124,7 @@
                 <span class="per">per month</span>
               </div>
               <p class="plan-price-note">
-                1,000 pages a month included, then $0.10 a page, up to 5,000
-                pages a month
+                1,000 pages a month included, then $0.10 a page
               </p>
               <p class="plan-price-note">Included in your 30-day free trial</p>
 
@@ -2168,7 +2170,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
               <span>
                 <strong>Your records stay yours.</strong> A 90-day read-only
-                window to export everything after a subscription ends.
+                window to export your company's records after a subscription
+                ends.
               </span>
             </div>
             <div>
