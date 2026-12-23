@@ -6,7 +6,7 @@
     <title>Crewlytics by LanTec AI — Crew, Equipment &amp; Jobsite Management</title>
     <meta
       name="description"
-      content="Crewlytics is the all-in-one, mobile-first platform for managing crews, equipment, and jobsites in the field — with AI-powered voice entry. Built by LanTec AI."
+      content="Crewlytics is the all-in-one app for construction crews: time clock, cost codes, payroll export, equipment tracking and AI voice entry, in English and Spanish."
     />
     <meta name="theme-color" content="#0e1730" />
     <link rel="canonical" href="https://lantec.ai/" />
@@ -24,7 +24,7 @@
     <meta property="og:title" content="Crewlytics by LanTec AI" />
     <meta
       property="og:description"
-      content="The all-in-one, mobile-first platform for managing crews, equipment, and jobsites — with AI-powered voice entry."
+      content="The all-in-one app for construction crews: time clock, cost codes, payroll export, equipment tracking and AI voice entry, in English and Spanish."
     />
     <meta property="og:url" content="https://lantec.ai" />
     <meta property="og:image" content="https://lantec.ai/assets/crewlytics-icon-512.png" />
@@ -1785,7 +1785,8 @@
               <h3>Equipment Management</h3>
               <p>
                 Track every asset across all your jobsites in real time — know
-                what's on site, in use, or sitting idle.
+                what's on site, in use, or sitting idle. Rentals remind you
+                before they're due back.
               </p>
             </article>
 
@@ -1806,8 +1807,8 @@
               </div>
               <h3>Time Tracking</h3>
               <p>
-                Clock in and out from any jobsite with accurate, reliable time
-                records ready for payroll and reporting.
+                Clock in and out from any jobsite and pick a cost code for the
+                work, so hours go to the right project and task.
               </p>
             </article>
 
@@ -1819,6 +1820,58 @@
               <p>
                 Log equipment to your jobsites hands-free with AI-powered
                 voice input — no typing with gloves on.
+              </p>
+            </article>
+
+            <!-- What these four cards may say (checked against app 1.0.10):
+                 - Crew clock-in needs a signal; only a person's own punches
+                   are saved offline.
+                 - Offline punches need the app already open and signed in. An
+                   app opened with no signal can't punch, so say the signal
+                   drops, never that the app "works offline".
+                 - Payroll export makes files. It is not a sync or a
+                   connection with any payroll provider. -->
+            <article class="card reveal">
+              <div class="tile t-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1.4"/><path d="m9 14 2.2 2.2L15.2 12"/></svg>
+              </div>
+              <h3>Crew Clock-In</h3>
+              <p>
+                Foremen can clock their crew in and out together, from one phone.
+                Everyone else can keep their gloves on.
+              </p>
+            </article>
+
+            <article class="card reveal d1">
+              <div class="tile t-coral">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-3"/><path d="M9 20v-7"/><path d="M14 20v-3"/><path d="M19 20V4"/><path d="M14 13V9"/><path d="m3 3 18 18"/></svg>
+              </div>
+              <h3>Offline Punches</h3>
+              <p>
+                Lose signal mid-shift? Your punch is saved on your phone with its
+                real time, then sent when you're back online.
+              </p>
+            </article>
+
+            <article class="card reveal d2">
+              <div class="tile t-mix">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11.5v6"/><path d="m9.5 15 2.5 2.5 2.5-2.5"/></svg>
+              </div>
+              <h3>Payroll Export</h3>
+              <p>
+                Hours are split into regular and overtime by the rules you choose,
+                then exported for ADP RUN, Gusto or QuickBooks, or as a CSV file.
+              </p>
+            </article>
+
+            <article class="card reveal d3">
+              <div class="tile t-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg>
+              </div>
+              <h3>English &amp; Spanish</h3>
+              <p>
+                The app comes in English and Spanish. It follows each phone's
+                language, and anyone can switch it in their profile.
               </p>
             </article>
           </div>
@@ -1940,7 +1993,7 @@
               <h3>Track from the field</h3>
               <p>
                 Clock in, move equipment, and message the crew right from the
-                jobsite — by tap or by voice.
+                jobsite — and add equipment by voice.
               </p>
             </div>
             <div class="step reveal d2">
@@ -2013,7 +2066,7 @@
               <ul class="plan-feats">
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
-                  Equipment tracking across every jobsite
+                  Equipment tracking across every jobsite, with rental reminders
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
@@ -2021,7 +2074,16 @@
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
-                  Time tracking ready for payroll
+                  Time tracking with crew clock-in and cost codes
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+                  Punches saved on the phone when the signal drops
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+                  Overtime hours and payroll export (ADP RUN, Gusto,
+                  QuickBooks or CSV)
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
@@ -2033,7 +2095,8 @@
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
-                  iPhone and Android apps for the whole team
+                  iPhone and Android apps for the whole team, in English and
+                  Spanish
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
@@ -2137,6 +2200,15 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
                   Reads your vendor invoices, credit memos and rental paperwork
                 </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+                  Checks rental bills against your agreed rates and the days you had
+                  the machine, so you can dispute overcharges
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+                  Tracks the bills you owe and the ones you're disputing
+                </li>
               </ul>
 
               <p class="plan-after">
@@ -2162,8 +2234,9 @@
             <div>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
               <span>
-                <strong>Cancel whenever you want.</strong> Cancellation takes
-                effect at the end of your current billing period.
+                <strong>Cancel whenever you want.</strong> There's no long-term
+                contract. Cancellation takes effect at the end of your current
+                billing period.
               </span>
             </div>
             <div>
