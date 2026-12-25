@@ -6,7 +6,7 @@
     <title>Crewlytics by LanTec AI — Crew, Equipment &amp; Jobsite Management</title>
     <meta
       name="description"
-      content="Crewlytics is the all-in-one app for construction crews: time clock, cost codes, payroll export, equipment tracking and AI voice entry, in English and Spanish."
+      content="Crewlytics is a phone time clock for construction crews, in English and Spanish. It tracks your equipment, and its Financials add-on checks rental bills against your agreement."
     />
     <meta name="theme-color" content="#0e1730" />
     <link rel="canonical" href="https://lantec.ai/" />
@@ -24,7 +24,7 @@
     <meta property="og:title" content="Crewlytics by LanTec AI" />
     <meta
       property="og:description"
-      content="The all-in-one app for construction crews: time clock, cost codes, payroll export, equipment tracking and AI voice entry, in English and Spanish."
+      content="A phone time clock for construction crews, in English and Spanish. It tracks your equipment, and its Financials add-on checks rental bills against your agreement."
     />
     <meta property="og:url" content="https://lantec.ai" />
     <meta property="og:image" content="https://lantec.ai/assets/crewlytics-icon-512.png" />
@@ -513,6 +513,7 @@
         position: relative;
         display: flex;
         justify-content: center;
+        text-align: left;
       }
       .hero-visual .halo {
         position: absolute;
@@ -736,14 +737,14 @@
       }
       .float-voice {
         left: -26px;
-        top: 30%;
+        top: -9%;
       }
       .float-voice .fi {
         background: linear-gradient(135deg, var(--coral), var(--pink));
       }
       .float-crew {
         right: -22px;
-        bottom: 16%;
+        bottom: 5%;
       }
       .float-crew .fi {
         background: linear-gradient(135deg, var(--cyan-500), var(--blue-600));
@@ -1030,6 +1031,151 @@
         width: 15px;
         height: 15px;
         color: #6ee7b7;
+      }
+
+      /* ---- Rental bill check ---- */
+      .rental-actions,
+      .get-app-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .rental-actions .btn,
+      .get-app-links .btn {
+        max-width: 100%;
+        white-space: normal;
+        line-height: 18px;
+        text-align: center;
+      }
+      .rental-note {
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .rental-note a,
+      .get-app p a,
+      .hero-stores a {
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .bill {
+        margin: 0;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+      }
+      .bill figcaption {
+        padding: 24px 26px 18px;
+        background: linear-gradient(160deg, #0d1630, #1b2a52);
+        color: #c3cff0;
+        font-size: 0.92rem;
+      }
+      .bill figcaption strong,
+      .bill figcaption span {
+        display: block;
+      }
+      .bill figcaption strong {
+        color: #fff;
+        font-size: 1.08rem;
+        line-height: 1.35;
+        margin: 6px 0 2px;
+      }
+      .bill .bill-tag {
+        color: var(--cyan-400);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .bill table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .bill th,
+      .bill td {
+        padding: 11px 12px;
+        text-align: right;
+        border-bottom: 1px solid var(--line-soft);
+        color: var(--slate);
+        font-weight: 500;
+      }
+      .bill th:first-child {
+        text-align: left;
+        padding-left: 26px;
+      }
+      .bill td:last-child,
+      .bill thead th:last-child {
+        padding-right: 26px;
+      }
+      /* A long word breaks rather than push the amounts past the card. */
+      .bill tbody th {
+        overflow-wrap: anywhere;
+      }
+      .bill thead th {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 650;
+      }
+      .bill .diff td:nth-child(2) {
+        color: #b91c1c;
+        font-weight: 650;
+      }
+      .bill tfoot th,
+      .bill tfoot td {
+        color: var(--ink);
+        font-weight: 750;
+      }
+      .bill-result {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 2px 14px;
+        margin: 0;
+        padding: 18px 26px 0;
+        color: var(--ink);
+        font-weight: 650;
+      }
+      .bill-result strong {
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .bill-foot {
+        margin: 0;
+        padding: 6px 26px 22px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      /* ---- Get the app ---- */
+      .get-app {
+        margin: 44px auto 0;
+        scroll-margin-top: 100px; /* clear of the sticky nav */
+        max-width: 640px;
+        text-align: center;
+      }
+      .get-app h3 {
+        font-size: 1.3rem;
+      }
+      .get-app p {
+        margin: 10px 0 20px;
+        color: var(--slate);
+      }
+      .get-app-links {
+        justify-content: center;
+      }
+      .hero-stores {
+        margin: 16px 0 0;
+        color: #aab6dd;
+        font-size: 0.95rem;
+      }
+      .hero-stores a {
+        color: #eaf0ff;
       }
 
       /* ---- How it works ---- */
@@ -1399,8 +1545,13 @@
         color: #fff;
         text-decoration: none;
       }
+      .foot-marks {
+        margin: 36px 0 0;
+        color: #8090b6;
+        font-size: 0.8rem;
+      }
       .foot-bottom {
-        margin-top: 44px;
+        margin-top: 18px;
         padding-top: 24px;
         border-top: 1px solid rgba(255, 255, 255, 0.09);
         display: flex;
@@ -1450,7 +1601,8 @@
           margin-right: auto;
         }
         .hero-cta,
-        .hero-meta {
+        .hero-meta,
+        .rental-actions {
           justify-content: center;
         }
         .hero-visual {
@@ -1571,6 +1723,23 @@
         .float {
           display: none;
         }
+        .bill figcaption,
+        .bill-result,
+        .bill-foot {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+        .bill th,
+        .bill td {
+          padding: 10px 6px;
+        }
+        .bill th:first-child {
+          padding-left: 18px;
+        }
+        .bill td:last-child,
+        .bill thead th:last-child {
+          padding-right: 18px;
+        }
         .cta-inner {
           padding: 48px 22px;
         }
@@ -1587,6 +1756,9 @@
            column pushed the two-column footer past the screen edge. */
         .foot-grid > .foot-col:last-child {
           grid-column: 1 / -1;
+        }
+        .bill table {
+          font-size: 0.82rem;
         }
         /* Slimmer side padding keeps the contact buttons' labels on one line. */
         .cta-actions .btn {
@@ -1660,35 +1832,33 @@
                 <span class="grad">from one field-ready app</span>
               </h1>
               <p class="lede reveal d2">
-                Crewlytics keeps field teams aligned with
-                <span style="white-space: nowrap">real-time</span> visibility
-                into equipment, who's on the clock, and hours — with
-                <span style="white-space: nowrap">AI-powered</span> voice entry
-                so logging equipment happens
-                <span style="white-space: nowrap">hands-free</span> on the
-                jobsite.
+                Crewlytics is a phone time clock for construction crews, in
+                English and Spanish, that also keeps track of your machines.
+                The Financials add-on checks the rental bills you upload
+                against your agreement.
               </p>
               <div class="hero-cta reveal d3">
                 <a class="btn btn-primary" href="#pricing">
                   Get started
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                 </a>
-                <a class="btn btn-ghost" href="#features">See what it does</a>
+                <a class="btn btn-ghost" href="#rental-bills">See what it does</a>
               </div>
               <div class="hero-meta reveal d3">
                 <span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg>
-                  Real-time
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/></svg>
+                  30-day free trial, no card needed
                 </span>
                 <span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-                  Mobile-first
-                </span>
-                <span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.4"/></svg>
-                  AI-powered
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/></svg>
+                  $49 a month for up to 10 users
                 </span>
               </div>
+              <p class="hero-stores reveal d3">
+                Have an account or an invite?
+                <a href="https://apps.apple.com/app/id6794715240">Download for iPhone</a> or
+                <a href="https://play.google.com/store/apps/details?id=com.crewlytics.app">Download for Android</a>
+              </p>
             </div>
 
             <!-- Product mockup -->
@@ -1714,7 +1884,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg>
                       </div>
                       <div class="m">
-                        <b>Excavator 320</b><span>Site A · in use</span>
+                        <b>Excavator 320</b><span>Site A · rental</span>
                       </div>
                       <span class="badge ok">Active</span>
                     </div>
@@ -1723,18 +1893,17 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.4 3.2 7.6 8 9 4.8-1.4 8-4.6 8-9V7z"/></svg>
                       </div>
                       <div class="m">
-                        <b>Generator #7</b><span>Yard · idle</span>
+                        <b>Scissor lift</b><span>Site B · rental</span>
                       </div>
-                      <span class="badge idle">Idle</span>
+                      <span class="badge idle">Returned</span>
                     </div>
                     <div class="app-row">
                       <div class="ic c">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
                       </div>
                       <div class="m">
-                        <b>Crew B · Framing</b><span>5 clocked in</span>
+                        <b>Site A crew</b><span>5 clocked in</span>
                       </div>
-                      <span class="badge ok">Active</span>
                     </div>
                   </div>
                 </div>
@@ -1756,8 +1925,8 @@
                   <i></i><i></i><i></i>
                 </div>
                 <div class="ft">
-                  <b>12 crew clocked in</b>
-                  <span>across 3 jobsites</span>
+                  <b>Crew clocked in</b>
+                  <span>from the foreman’s phone</span>
                 </div>
               </div>
             </div>
@@ -1765,15 +1934,133 @@
         </div>
       </header>
 
+      <!-- ── Rental bill check (Financials) ───────────────── -->
+      <!-- The sample is a made-up bill from made-up companies. Its figures add
+           up: 6,300.00 + 882.00 + 126.00 + 340.00 + 490.62 = 8,138.62 and
+           3,150.00 + 441.00 + 63.00 + 340.00 + 259.62 = 4,253.62. Change them
+           together, and keep the words "not your results". -->
+      <section class="spotlight rental" id="rental-bills">
+        <div class="wrap">
+          <div class="txt reveal">
+            <span class="kicker">Crewlytics Financials add-on</span>
+            <h2>Check the rental bill before you pay it</h2>
+            <p class="body">
+              Upload the bill as a PDF or a photo and confirm the numbers
+              Financials reads from it. It compares them with your rental
+              agreement and the days you had the machine on rent, and shows
+              each rental charge that doesn't match.
+            </p>
+            <ul class="checklist">
+              <li>
+                <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg></span>
+                Finds the lowest rent for your days from the day, week and
+                four-week rates
+              </li>
+              <li>
+                <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg></span>
+                Checks the damage waiver, environmental fee, delivery and
+                pickup, and reworks the sales tax to match
+              </li>
+              <li>
+                <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg></span>
+                Flags days that an earlier invoice already billed
+              </li>
+              <li>
+                <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg></span>
+                Makes a PDF of the charges in question for you to send to the
+                rental company
+              </li>
+            </ul>
+            <div class="rental-actions">
+              <a class="btn btn-primary" data-checkout href="#pricing">
+                Start your free trial
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-outline" href="crewlytics-financials-guide.html">
+                Read the Financials guide
+              </a>
+            </div>
+            <p class="rental-note">
+              You'll need the rental agreement or its rates, the date the
+              machine came, and the date you called it off rent or it left.
+              Sign in to the phone app once, then use Financials on the web
+              dashboard, where you can also see each job's cost against its
+              budget. It's
+              <a href="#pricing">included in the 30-day free trial</a>. After
+              that, it's an optional $149 a month on top of your plan.
+            </p>
+          </div>
+
+          <figure class="bill reveal d1">
+            <figcaption>
+              <span class="bill-tag">Sample bill, made-up companies</span>
+              <strong>Excavator from Gulfline Equipment Rentals</strong>
+              <span>Called off rent after 19 days. Billed for 47.</span>
+            </figcaption>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Charge</th>
+                  <th scope="col">Billed</th>
+                  <th scope="col">Owed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="diff">
+                  <th scope="row">Rent</th>
+                  <td>$6,300.00</td>
+                  <td>$3,150.00</td>
+                </tr>
+                <tr class="diff">
+                  <th scope="row">Damage waiver</th>
+                  <td>$882.00</td>
+                  <td>$441.00</td>
+                </tr>
+                <tr class="diff">
+                  <th scope="row">Environmental fee</th>
+                  <td>$126.00</td>
+                  <td>$63.00</td>
+                </tr>
+                <tr>
+                  <th scope="row">Delivery and pickup</th>
+                  <td>$340.00</td>
+                  <td>$340.00</td>
+                </tr>
+                <tr class="diff">
+                  <th scope="row">Sales tax</th>
+                  <td>$490.62</td>
+                  <td>$259.62</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td>$8,138.62</td>
+                  <td>$4,253.62</td>
+                </tr>
+              </tfoot>
+            </table>
+            <p class="bill-result">
+              <span>In question</span>
+              <strong>$3,885.00</strong>
+            </p>
+            <p class="bill-foot">
+              For 19 days, one four-week rate ($3,150) costs less than three
+              weeks at $1,230 ($3,690). Sample figures, not your results.
+            </p>
+          </figure>
+        </div>
+      </section>
+
       <!-- ── Features ───────────────────────────────────────── -->
       <section class="features" id="features">
         <div class="wrap">
           <div class="section-head reveal">
             <span class="kicker">Features</span>
-            <h2 class="title">Everything your jobsite needs</h2>
+            <h2 class="title">Crews, hours and equipment</h2>
             <p>
-              One platform to keep equipment, people, and hours in sync —
-              from the office to the field.
+              All of this is in the main plan, from $49 a month. Financials is
+              optional.
             </p>
           </div>
 
@@ -1784,9 +2071,8 @@
               </div>
               <h3>Equipment Management</h3>
               <p>
-                Track every asset across all your jobsites in real time — know
-                what's on site, in use, or sitting idle. Rentals remind you
-                before they're due back.
+                See which machines are on each jobsite, rented or owned, and which
+                have gone back. Rentals remind you before they're due back.
               </p>
             </article>
 
@@ -1796,8 +2082,8 @@
               </div>
               <h3>Crew Coordination</h3>
               <p>
-                Keep crews aligned with jobsite assignments, built-in team
-                chat, and time-off tracking — everyone knows where to be.
+                Assign people to jobsites, reach them in the built-in team chat, and
+                handle time-off requests in one place.
               </p>
             </article>
 
@@ -1818,8 +2104,8 @@
               </div>
               <h3>Voice Entry</h3>
               <p>
-                Log equipment to your jobsites hands-free with AI-powered
-                voice input — no typing with gloves on.
+                You and your admins can add a machine by saying what it is instead
+                of typing it in. Tap, talk, upload.
               </p>
             </article>
 
@@ -1831,8 +2117,7 @@
               </div>
               <h3>Crew Clock-In</h3>
               <p>
-                Foremen can clock their crew in and out together, from one phone.
-                Everyone else can keep their gloves on.
+                Foremen can clock their crew in and out together, from one phone, after each person signs in to the app once.
               </p>
             </article>
 
@@ -1840,10 +2125,10 @@
               <div class="tile t-coral">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-3"/><path d="M9 20v-7"/><path d="M14 20v-3"/><path d="M19 20V4"/><path d="M14 13V9"/><path d="m3 3 18 18"/></svg>
               </div>
-              <h3>Offline Punches</h3>
+              <h3>No-Signal Punches</h3>
               <p>
-                Lose signal mid-shift? Your punch is saved on your phone with its
-                real time, then sent when you're back online.
+                Lose signal mid-shift? With the app open, your punch is saved on your
+                phone with its real time, then sent when you're back online.
               </p>
             </article>
 
@@ -1854,7 +2139,7 @@
               <h3>Payroll Export</h3>
               <p>
                 Hours are split into regular and overtime by the rules you choose,
-                then exported for ADP RUN, Gusto or QuickBooks, or as a CSV file.
+                then exported to a file for your payroll.
               </p>
             </article>
 
@@ -1880,7 +2165,8 @@
             <h2>No all-day location tracking</h2>
             <p class="body">
               Crewlytics checks a phone's location when someone taps to clock
-              in or out, so you can see the location saved with each punch. It
+              in or out, so you can see the location saved when people clock themselves in
+              and out. It
               doesn't check location on its own or in the background.
             </p>
           </div>
@@ -1913,17 +2199,17 @@
         <div class="wrap">
           <div class="txt reveal">
             <span class="kicker">AI voice entry</span>
-            <h2>Log the jobsite by talking to it</h2>
+            <h2>Add a machine by talking</h2>
             <p class="body">
-              Field work doesn't wait for a keyboard. Tap once and speak —
-              Crewlytics turns what you say into structured equipment records
-              on the right jobsite, so nothing gets lost between the site and
-              the office.
+              Field work doesn't wait for a keyboard. An admin picks the
+              jobsite, taps to record, says what the machine is, then taps
+              Stop Recording and Upload. Crewlytics fills in the type, make,
+              model and rental company.
             </p>
             <ul class="checklist">
               <li>
                 <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg></span>
-                Hands-free logging built for gloves and noise
+                Big buttons and no typing: tap, talk, upload
               </li>
               <li>
                 <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg></span>
@@ -1931,7 +2217,7 @@
               </li>
               <li>
                 <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg></span>
-                Appears in your equipment list moments after you speak
+                Shows up in your equipment list soon after you upload
               </li>
             </ul>
           </div>
@@ -1946,7 +2232,7 @@
               </div>
             </div>
             <p class="transcript">
-              “We’ve got a John Deere 350 excavator, rented from Sunbelt.”
+              “We’ve got a John Deere 350 excavator, rented from Gulfline.”
             </p>
             <span class="voice-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg>
@@ -1954,11 +2240,11 @@
             </span>
             <span class="voice-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg>
-              Rental · Sunbelt Rentals
+              Rental · Gulfline
             </span>
             <span class="voice-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg>
-              Added to Site A
+              Jobsite you picked · Site A
             </span>
           </div>
         </div>
@@ -1970,7 +2256,7 @@
           <div class="section-head reveal">
             <span class="kicker">How it works</span>
             <h2 class="title">Up and running in three steps</h2>
-            <p>No lengthy rollout — set it up once and your whole field team is in sync.</p>
+            <p>No lengthy rollout: set up your jobsites, then invite your crew by email.</p>
           </div>
 
           <div class="steps">
@@ -1978,25 +2264,47 @@
               <div class="num">1</div>
               <h3>Add your crews &amp; equipment</h3>
               <p>
-                Set up jobsites, assign crews, and register the equipment you
-                run — all in one place.
+                Start your free trial here, then sign in to the phone app. Set up
+                your jobsites, invite your crew and add your equipment.
               </p>
             </div>
             <div class="step reveal d1">
               <div class="num">2</div>
               <h3>Track from the field</h3>
               <p>
-                Clock in, move equipment, and message the crew right from the
-                jobsite — and add equipment by voice.
+                Everyone clocks in and messages the crew from the jobsite. Admins
+                can also move machines and add them by voice.
               </p>
             </div>
             <div class="step reveal d2">
               <div class="num">3</div>
               <h3>Stay in sync</h3>
               <p>
-                Supervisors and the office see who's on the clock, gear, and
-                hours in real time — no end-of-day paperwork.
+                Supervisors and the office can check who's on the clock, gear, and
+                hours in the app, with no paper timecards to collect.
               </p>
+            </div>
+          </div>
+
+          <!-- New companies start with the trial on this page, then the app. -->
+          <div class="get-app reveal" id="get-the-app">
+            <h3>Get the app</h3>
+            <p>
+              New to Crewlytics?
+              <a data-checkout href="#pricing">Start your free trial</a> first,
+              then sign in to the app with the email you choose at checkout.
+              That makes you the admin. On a crew? Your admin invites you by
+              email.
+            </p>
+            <div class="get-app-links">
+              <a class="btn btn-outline" href="https://apps.apple.com/app/id6794715240">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                Download for iPhone
+              </a>
+              <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.crewlytics.app">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                Download for Android
+              </a>
             </div>
           </div>
         </div>
@@ -2005,14 +2313,6 @@
       <!-- ── Pricing ────────────────────────────────────────── -->
       <!--
         ═══════════════════════════════════════════════════════════
-        BEFORE THIS GOES LIVE — one thing left to fill in:
-
-        The Stripe Payment Link. Search this file for CHECKOUT_URL
-        (in the script at the bottom) and paste it in. Until it is
-        set, every "Start your free trial" button falls back to
-        the support email automatically — the page is never broken,
-        it just can't take money yet.
-
         The price shown ($49/month for the first 10 users, then a
         declining per-user rate) mirrors the graduated Stripe Price
         `crewlytics_seats`. If the ladder changes in Stripe, change
@@ -2041,7 +2341,7 @@
 
               <div>
                 <h3 class="plan-name">Crewlytics</h3>
-                <p>Everything your crews and equipment need, in one app.</p>
+                <p>Time, crews and equipment in one app.</p>
               </div>
 
               <div class="plan-price" data-fill="price">
@@ -2076,8 +2376,7 @@
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
-                  Overtime hours and payroll export (ADP RUN, Gusto,
-                  QuickBooks or CSV)
+                  Overtime hours and payroll export files
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
@@ -2165,10 +2464,6 @@
               only while the live Payment Link starts the 30-day trial (the
               go-live of 2026-11-24, step C8). If that link ever goes back to
               a paid checkout, take the line out.
-              MERGE GATE: do not merge until PROD rows 7, 8 and 10d of
-              prod-readiness-2026-11-16 are done and PROD Billing shows Add
-              Financials to an owner. The trial line also needs the trial
-              Payment Link live on PROD.
             -->
             <article class="plan plan-addon reveal d2">
               <div>
@@ -2183,7 +2478,9 @@
               <p class="plan-price-note">
                 1,000 pages a month included, then $0.10 a page
               </p>
-              <p class="plan-price-note">Included in your 30-day free trial</p>
+              <p class="plan-price-note">
+                Included in your 30-day free trial, with lower reading limits
+              </p>
 
               <ul class="plan-feats">
                 <li>
@@ -2293,7 +2590,7 @@
             <span class="kicker" style="color: #7ee9ff">Contact &amp; support</span>
             <h2>Ready to get your jobsites organized?</h2>
             <p>
-              Start today and have your crews in sync this week — or reach out
+              Start today and invite your crew when you're ready, or reach out
               first if you'd rather talk it through. If you write to us, we
               usually reply within 2 business days.
             </p>
@@ -2333,10 +2630,12 @@
 
           <div class="foot-col">
             <h2>Product</h2>
+            <a href="#rental-bills">Rental bill check</a>
             <a href="#features">Features</a>
             <a href="#how">How it works</a>
             <a href="#pricing">Pricing</a>
-            <a href="#features">Voice entry</a>
+            <a href="https://apps.apple.com/app/id6794715240">Download for iPhone</a>
+            <a href="https://play.google.com/store/apps/details?id=com.crewlytics.app">Download for Android</a>
             <a href="https://app.lantec.ai/dashboard/sign-in">Financials &amp; billing</a>
             <a href="crewlytics-financials-guide.html">Financials guide</a>
           </div>
@@ -2359,6 +2658,10 @@
           </div>
         </div>
 
+        <p class="foot-marks">
+          iPhone is a trademark of Apple Inc., registered in the U.S. and other
+          countries and regions. Android is a trademark of Google LLC.
+        </p>
         <div class="foot-bottom">
           <p style="margin: 0">
             &copy; <span id="year">2026</span> LanTec&nbsp;AI&nbsp;LLC. All rights
@@ -2454,17 +2757,10 @@
         });
       }
 
-      /* ── Stripe Checkout ──────────────────────────────────────
-         Paste the Stripe Payment Link below. Use the link whose
-         Checkout collects the `login_email` and `company_name`
-         custom fields — the backend webhook provisions the new
-         tenant from those two values, so a link without them will
-         take the money but not create the account.
-
-         While this is empty, every "Start your free trial"
-         button quietly falls back to the support email, so the
-         page is safe to publish before the link exists.
-      ─────────────────────────────────────────────────────────── */
+      /* Stripe Checkout: every "Start your free trial" button opens this
+         Payment Link. Its checkout collects the `login_email` and
+         `company_name` fields, which set up the new account. Without a link
+         here, the buttons fall back to the support email. */
       var CHECKOUT_URL = "https://buy.stripe.com/28EbJ23H717jgau89Idby00";
 
       var FALLBACK_MAILTO =
