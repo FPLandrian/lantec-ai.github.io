@@ -741,13 +741,13 @@
       <div class="wrap">
         <span class="kicker">Guide</span>
         <h1>Getting started with Crewlytics Financials</h1>
-        <p class="updated">Last updated: December&nbsp;15,&nbsp;2026</p>
+        <p class="updated">Last updated: January&nbsp;1,&nbsp;2027</p>
       </div>
     </header>
 
     <!--
       Guide content. Describe only what ships: every step, label and limit
-      here matched the dashboard on 2026-12-15. The per-person upload pace
+      here matched the dashboard on 2027-01-01. The per-person upload pace
       and daily page limits are left out on purpose (owner decision of
       2026-12-15); they are shown in the product only. The price, allowance,
       overage, 5,000-page stop and trial terms go with Terms sections 3 and 4
@@ -853,7 +853,7 @@
           </li>
           <li>
             <strong>Cost codes:</strong> Settings → Cost codes → Start from the
-            starter catalog.
+            starter catalog, then Save <var>N</var> codes under the preview.
           </li>
           <li>
             <strong>Pay rates:</strong> Settings → Pay rates → Add a pay rate,
@@ -958,7 +958,7 @@
         <p>
           Each cost shows as <strong>Actual</strong>, <strong>Accrued</strong>
           (rental time not invoiced yet) or <strong>Estimated</strong> (built on
-          a default rate).
+          a default rate or estimated hours).
         </p>
 
         <!-- ── Upload documents ── -->
@@ -1000,7 +1000,10 @@
               </tr>
               <tr>
                 <th scope="row">Rental agreement</th>
-                <td>The rental's rates</td>
+                <td>
+                  The rental's rates; a rental that isn't in Crewlytics yet is
+                  added
+                </td>
               </tr>
               <tr>
                 <th scope="row">Delivery or return ticket</th>
@@ -1070,7 +1073,9 @@
             <strong>Ready to review</strong>.
           </li>
           <li>
-            Fix any value tagged <strong>Check this</strong> (compare with
+            Check each value with a warning tag, such as
+            <strong>Check this</strong> or <strong>Readers disagree</strong>,
+            and fix what's wrong (compare with
             <strong>Open the original</strong>).
           </li>
           <li>
@@ -1086,7 +1091,7 @@
         <p>
           A wrong upload, like a statement or a quote:
           <strong>Reject the document</strong>. Project managers can see the
-          values; only admins confirm.
+          values of documents on their jobs; only admins confirm.
         </p>
 
         <!-- ── Everyday tasks ── -->
@@ -1117,7 +1122,7 @@
               <tr>
                 <th scope="row">Check a rental bill</th>
                 <td>Payables → the invoice's row → <strong>Reconcile</strong></td>
-                <td>Admin</td>
+                <td>Admin, project manager</td>
               </tr>
               <tr>
                 <th scope="row">Dispute an overcharge</th>
@@ -1130,9 +1135,22 @@
                 <td>Admin</td>
               </tr>
               <tr>
+                <th scope="row">Put your logo on dispute packets</th>
+                <td>Settings → <strong>Company logo</strong></td>
+                <td>Admin</td>
+              </tr>
+              <tr>
                 <th scope="row">Record a vendor's credit</th>
                 <td>Disputes → the dispute → <strong>Record a credit</strong></td>
                 <td>Admin</td>
+              </tr>
+              <tr>
+                <th scope="row">Find a rental and its papers</th>
+                <td>
+                  Rentals → search by machine, serial, unit or contract → the
+                  rental → <strong>Papers</strong>
+                </td>
+                <td>Admin, project manager</td>
               </tr>
               <tr>
                 <th scope="row">Record an off-rent call</th>
@@ -1145,10 +1163,23 @@
                 <td>Admin</td>
               </tr>
               <tr>
+                <th scope="row">See rental costs by PO number</th>
+                <td>Rentals → <strong>Totals by PO number</strong></td>
+                <td>Admin, project manager</td>
+              </tr>
+              <tr>
                 <th scope="row">Download a spreadsheet</th>
                 <td>
                   <strong>Download CSV (opens in Excel)</strong> on Payables,
-                  Ledger or Disputes
+                  Rentals, Ledger or Disputes
+                </td>
+                <td>Admin, project manager</td>
+              </tr>
+              <tr>
+                <th scope="row">Download bills line by line</th>
+                <td>
+                  Payables →
+                  <strong>Download bill lines (opens in Excel)</strong>
                 </td>
                 <td>Admin, project manager</td>
               </tr>
@@ -1308,8 +1339,8 @@
           <details>
             <summary>Why do some costs say Estimated?</summary>
             <p>
-              They use a default rate. Add pay rates, burden and comp classes
-              (see <a href="#set-up">Set up once</a>).
+              They use a default rate or estimated hours. Add pay rates, burden
+              and comp classes (see <a href="#set-up">Set up once</a>).
             </p>
           </details>
           <details>
